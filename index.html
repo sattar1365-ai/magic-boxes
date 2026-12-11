@@ -1,0 +1,2762 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="theme-color" content="#8B5CF6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>سرزمین جعبه‌های جادویی | نسخه موبایل</title>
+
+    <!-- فونت‌های فارسی سریع و مطمئن (Vazirmatn از jsDelivr + فالبک‌های سیستمی فارسی) -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap" rel="stylesheet">
+
+    <!-- بارگذاری Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        magicPurple: '#8B5CF6',
+                        starGold: '#FFCF48',
+                        candyPink: '#FF80AA',
+                        skyBlue: '#67C5FA',
+                        mintGreen: '#51D6AC',
+                        happyOrange: '#FF9A63',
+                        lilacWhite: '#F8F5FF'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --purple: #8B5CF6;
+            --gold: #FFCF48;
+            --pink: #FF80AA;
+            --blue: #67C5FA;
+            --mint: #51D6AC;
+            --orange: #FF9A63;
+            --bg: #F8F5FF;
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ساختار اسکرول طبیعی و استاندارد برای مرورگرهای موبایل (Chrome, Safari, WebView) */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100dvh;
+            font-family: 'Vazirmatn', 'Tahoma', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #F8F5FF;
+            background-image:
+                radial-gradient(at 10% 10%, rgba(139, 92, 246, 0.14) 0px, transparent 50%),
+                radial-gradient(at 90% 15%, rgba(255, 128, 170, 0.16) 0px, transparent 50%),
+                radial-gradient(at 85% 85%, rgba(103, 197, 250, 0.16) 0px, transparent 50%);
+            color: #1E1B4B;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-font-smoothing: antialiased;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        /* فونت عنوان‌های کودکانه با فالبک کامل فارسی */
+        .font-title {
+            font-family: 'Lalezar', 'Vazirmatn', 'Tahoma', sans-serif;
+            font-weight: 400;
+            letter-spacing: 0.2px;
+        }
+
+        /* کانتینر مرکزی واکنش‌گرا: در گوشی 100% عرض و در تبلت/دسکتاپ حداکثر 480px */
+        .mobile-container {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100dvh;
+            margin: 0 auto;
+            position: relative;
+            background: rgba(248, 245, 255, 0.85);
+            padding-bottom: calc(96px + var(--safe-bottom));
+        }
+
+        @media (min-width: 500px) {
+            body {
+                background: linear-gradient(135deg, #EDE9FE 0%, #FCE7F3 50%, #E0F2FE 100%);
+            }
+            .mobile-container {
+                box-shadow: 0 0 40px rgba(139, 92, 246, 0.18);
+                border-left: 2px solid rgba(255, 255, 255, 0.8);
+                border-right: 2px solid rgba(255, 255, 255, 0.8);
+            }
+        }
+
+        /* دکمه‌های برجسته لمسی سه‌بعدی */
+        .btn-3d {
+            min-height: 48px;
+            border-bottom-width: 4px;
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), border-bottom-width 0.15s ease;
+            user-select: none;
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px) scale(0.97);
+            border-bottom-width: 1px;
+        }
+        .btn-3d:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        /* کارت‌های مدرن کودکانه */
+        .app-card {
+            background: #FFFFFF;
+            border-radius: 24px;
+            box-shadow:
+                0 8px 20px -4px rgba(139, 92, 246, 0.12),
+                0 2px 6px -1px rgba(255, 128, 170, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.95);
+        }
+
+        /* انیمیشن‌ها */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(3deg); }
+        }
+        @keyframes bounceGentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        @keyframes shakeBox {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-1.5deg) scale(1.015); }
+            75% { transform: rotate(1.5deg) scale(1.015); }
+        }
+        @keyframes glowGold {
+            0%, 100% { box-shadow: 0 0 14px rgba(255, 207, 72, 0.55), 0 8px 20px rgba(139, 92, 246, 0.2); }
+            50% { box-shadow: 0 0 26px rgba(255, 207, 72, 0.95), 0 12px 26px rgba(139, 92, 246, 0.35); }
+        }
+        @keyframes sparkleFly {
+            0% { opacity: 1; transform: translate(0, 0) scale(0.6) rotate(0deg); }
+            100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.3) rotate(180deg); }
+        }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .anim-float { animation: floatSlow 4s ease-in-out infinite; }
+        .anim-bounce { animation: bounceGentle 2.2s ease-in-out infinite; }
+        .anim-glow { animation: glowGold 2.4s infinite; }
+        .is-scratching { animation: shakeBox 0.16s ease-in-out infinite; }
+        .view-enter { animation: fadeSlideUp 0.25s ease-out forwards; }
+
+        body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+
+        /* بوم خراشیدن و بوم نقاشی: جلوگیری از اسکرول صفحه هنگام لمس */
+        #scratch-canvas, #paint-canvas {
+            touch-action: none;
+            -webkit-touch-callout: none;
+            user-select: none;
+        }
+        #scratch-canvas {
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        #scratch-canvas.revealed {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.06);
+        }
+
+        .touch-sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: sparkleFly 0.65s ease-out forwards;
+        }
+
+        .sentence-highlight {
+            background: linear-gradient(120deg, rgba(255, 207, 72, 0.55) 0%, rgba(255, 128, 170, 0.28) 100%);
+            border-radius: 14px;
+            padding: 6px 10px;
+        }
+
+        /* صفحه تمام‌صفحه ورود و ساخت پروفایل کودک (Onboarding) */
+        #onboarding-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: linear-gradient(160deg, #EDE9FE 0%, #FCE7F3 48%, #E0F2FE 100%);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: calc(18px + var(--safe-top)) 16px calc(28px + var(--safe-bottom));
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================================================================= -->
+    <!-- صفحه تمام‌صفحه ورود، انتخاب اسم و عکس/آواتار کودک (Onboarding)      -->
+    <!-- ================================================================= -->
+    <div id="onboarding-screen" class="hidden">
+        <div class="w-full max-w-[440px] mx-auto space-y-4 view-enter">
+            <!-- خوشامدگویی جادوکوچولو -->
+            <div class="rounded-[28px] p-5 bg-gradient-to-br from-[#8B5CF6] via-[#7C3AED] to-[#EC4899] text-white shadow-xl text-center relative overflow-hidden">
+                <div class="w-16 h-16 mx-auto rounded-3xl bg-[#FFCF48] text-4xl flex items-center justify-center shadow-md border-4 border-white/80 anim-bounce mb-2">
+                    🧚‍♂️
+                </div>
+                <span class="inline-block bg-white/20 px-3 py-0.5 rounded-full text-[11px] font-extrabold mb-1">
+                    خوش اومدی به سرزمین جعبه‌های جادویی ✨
+                </span>
+                <h1 class="font-title text-2xl leading-snug">
+                    قبل از شروع، خودتو معرفی کن!
+                </h1>
+                <p class="text-xs font-bold text-purple-100 mt-1">
+                    اسمت رو بنویس و یک آواتار یا عکس قشنگ برای خودت انتخاب کن
+                </p>
+            </div>
+
+            <!-- کارت فرم اسم و انتخاب آواتار یا عکس از گوشی -->
+            <div class="app-card p-5 space-y-5">
+                <!-- پیش‌نمایش زنده پروفایل کودک -->
+                <div class="flex flex-col items-center justify-center bg-[#F8F5FF] rounded-3xl p-4 border-2 border-purple-100">
+                    <div id="onboard-live-avatar" class="w-24 h-24 rounded-full bg-gradient-to-br from-[#FFCF48] to-[#FF9A63] border-4 border-white shadow-lg flex items-center justify-center overflow-hidden text-5xl mb-2">
+                        🦊
+                    </div>
+                    <div id="onboard-live-name" class="font-title text-xl text-slate-800">قهرمان کوچولو</div>
+                    <span class="text-[11px] font-bold text-[#8B5CF6]">نشان اختصاصی ماجراجوی تو</span>
+                </div>
+
+                <!-- ۱. ورود اسم یا نام مستعار -->
+                <div class="space-y-1.5">
+                    <label for="onboard-name-input" class="block font-extrabold text-slate-800 text-xs">
+                        ۱) اسم قهرمان کوچولوی ما چیه؟
+                    </label>
+                    <input
+                        id="onboard-name-input"
+                        type="text"
+                        maxlength="20"
+                        placeholder="مثلاً: آوا، آریا، باران..."
+                        oninput="syncOnboardingPreview()"
+                        class="w-full px-4 py-3 rounded-2xl bg-[#F8F5FF] border-2 border-purple-200 focus:border-[#8B5CF6] focus:outline-none font-extrabold text-base text-slate-800"
+                    >
+                    <p id="onboard-name-helper" class="text-[11px] font-bold text-slate-500">
+                        اگر خالی بذاری، با اسم «قهرمان کوچولو» وارد می‌شی.
+                    </p>
+                </div>
+
+                <!-- ۲. انتخاب آواتار کارتونی یا عکس از گوشی -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="font-extrabold text-slate-800 text-xs">
+                            ۲) عکس یا شخصیت خودت رو انتخاب کن:
+                        </label>
+                        <label for="onboard-photo-input" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#67C5FA] to-[#8B5CF6] text-white font-extrabold text-xs flex items-center gap-1.5 shadow-sm active:scale-95 transition cursor-pointer">
+                            <span>📷</span>
+                            <span>انتخاب عکس از گوشی</span>
+                        </label>
+                        <input
+                            id="onboard-photo-input"
+                            type="file"
+                            accept="image/*"
+                            class="hidden"
+                            onchange="handlePhotoUpload(event, 'onboarding')"
+                        >
+                    </div>
+
+                    <!-- شبکه ۸ آواتار شخصیت -->
+                    <div id="onboard-avatars-grid" class="grid grid-cols-4 gap-2"></div>
+                </div>
+
+                <!-- دکمه شروع ماجراجویی -->
+                <button
+                    onclick="completeOnboarding()"
+                    class="w-full btn-3d bg-gradient-to-r from-[#51D6AC] via-emerald-500 to-teal-500 border-emerald-700 text-white font-title text-2xl rounded-2xl shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <span>🚀</span>
+                    <span>شروع ماجراجویی!</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="mobile-container">
+
+        <!-- ================================================================= -->
+        <!-- نوار بالای صفحه چسبان (Sticky Top App Bar)                        -->
+        <!-- ================================================================= -->
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b-2 border-purple-100 px-3.5 py-2.5 flex items-center justify-between gap-2" style="padding-top: calc(10px + var(--safe-top));">
+            <!-- پروفایل کودک -->
+            <button onclick="navigateTo('profile')" class="flex items-center gap-2 bg-[#F8F5FF] active:scale-95 px-2.5 py-1.5 rounded-2xl border border-purple-200 transition cursor-pointer text-right min-w-0">
+                <div id="top-avatar" class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FFCF48] to-[#FF9A63] flex items-center justify-center overflow-hidden text-xl shadow-sm shrink-0">
+                    🦊
+                </div>
+                <div class="leading-tight min-w-0">
+                    <div id="top-name" class="font-extrabold text-slate-800 text-xs truncate max-w-[100px]">قهرمان کوچولو</div>
+                    <div id="top-rank" class="text-[10px] font-bold text-[#8B5CF6] truncate">کاوشگر تازه‌کار</div>
+                </div>
+            </button>
+
+            <!-- کتابخانه، کیف ستاره‌ها، تنظیمات -->
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="navigateTo('library')" title="کتابخانه طلایی" class="w-10 h-10 rounded-2xl bg-pink-50 active:scale-90 border border-pink-200 flex items-center justify-center text-lg cursor-pointer transition relative">
+                    <span>📚</span>
+                    <span id="library-badge-dot" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#FF80AA] text-white text-[10px] font-black flex items-center justify-center">۰</span>
+                </button>
+
+                <button id="top-star-wallet" onclick="navigateTo('missions')" class="h-10 px-3 rounded-2xl bg-gradient-to-r from-[#FFFBEB] to-[#FEF3C7] active:scale-95 border-2 border-[#FFCF48] flex items-center gap-1 shadow-sm cursor-pointer transition">
+                    <span class="text-base anim-bounce">⭐</span>
+                    <span id="top-stars-count" class="font-black text-amber-800 text-sm">۱۵</span>
+                </button>
+
+                <button onclick="navigateTo('settings')" title="تنظیمات" class="w-10 h-10 rounded-2xl bg-[#F8F5FF] active:scale-90 border border-purple-200 flex items-center justify-center text-lg cursor-pointer transition">
+                    ⚙️
+                </button>
+            </div>
+        </header>
+
+        <!-- ================================================================= -->
+        <!-- محتوای اصلی صفحات (Main Views)                                    -->
+        <!-- ================================================================= -->
+        <main class="px-4 pt-3.5 space-y-4">
+
+            <!-- ==================== ۱. صفحه خانه (Dashboard) ==================== -->
+            <section id="view-dashboard" class="m-view space-y-4 view-enter">
+                <!-- کارت قهرمان و ادامه ماجراجویی -->
+                <div class="rounded-[28px] p-5 bg-gradient-to-br from-[#8B5CF6] via-[#7C3AED] to-[#EC4899] text-white shadow-xl relative overflow-hidden">
+                    <div class="absolute -left-6 -top-6 w-28 h-28 bg-white/10 rounded-full"></div>
+                    <div class="relative z-10 flex items-center gap-3.5 mb-4">
+                        <div class="w-14 h-14 rounded-2xl bg-[#FFCF48] text-3xl flex items-center justify-center shadow-md border-2 border-white/70 shrink-0 anim-bounce">
+                            🧚‍♂️
+                        </div>
+                        <div class="min-w-0">
+                            <span class="inline-block bg-white/20 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold mb-1">
+                                پیام جادوکوچولو ✨
+                            </span>
+                            <h1 id="dash-greeting" class="font-title text-2xl leading-snug">
+                                سلام قهرمان! آماده ماجراجویی؟
+                            </h1>
+                            <p id="dash-next-hint" class="text-purple-100 font-bold text-xs mt-0.5">
+                                جعبه شماره ۱ منتظر توست!
+                            </p>
+                        </div>
+                    </div>
+
+                    <button onclick="continueAdventure()" class="w-full btn-3d bg-[#FFCF48] border-amber-500 text-slate-900 font-title text-xl rounded-2xl shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                        <span>🚀</span>
+                        <span>ادامه ماجراجویی</span>
+                    </button>
+                </div>
+
+                <!-- آمار سریع ۳ ستونه -->
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div onclick="navigateTo('library')" class="app-card p-3 text-center active:scale-95 transition cursor-pointer">
+                        <div class="text-2xl mb-1">📚</div>
+                        <div class="text-[11px] font-bold text-slate-500">قصه‌ها</div>
+                        <div id="stat-stories-mobile" class="font-title text-lg text-[#FF80AA]">۰ از ۱۰۰</div>
+                    </div>
+
+                    <div onclick="navigateTo('trophies')" class="app-card p-3 text-center active:scale-95 transition cursor-pointer">
+                        <div class="text-2xl mb-1">🏅</div>
+                        <div class="text-[11px] font-bold text-slate-500">مدال‌ها</div>
+                        <div id="stat-medals-mobile" class="font-title text-lg text-amber-500">۰ مدال</div>
+                    </div>
+
+                    <div onclick="navigateTo('lands')" class="app-card p-3 text-center active:scale-95 transition cursor-pointer">
+                        <div class="text-2xl mb-1">🗝️</div>
+                        <div class="text-[11px] font-bold text-slate-500">مرحله</div>
+                        <div id="stat-level-mobile" class="font-title text-lg text-[#67C5FA]">۱</div>
+                    </div>
+                </div>
+
+                <!-- نوار پیشرفت کلی -->
+                <div class="app-card p-4 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-extrabold text-slate-800 text-xs flex items-center gap-1.5">
+                            <span>🌈</span>
+                            <span>مسیر ۱۰۰ مرحله‌ای تو</span>
+                        </span>
+                        <span id="overall-pct-badge" class="bg-[#8B5CF6] text-white font-black text-xs px-2.5 py-0.5 rounded-full">۰٪</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-purple-100 rounded-full overflow-hidden p-0.5">
+                        <div id="overall-bar" class="h-full bg-gradient-to-l from-[#8B5CF6] via-[#FF80AA] to-[#FFCF48] rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <p id="overall-caption" class="text-xs font-bold text-slate-500">
+                        ۰ داستان از ۱۰۰ داستان کشف شده است
+                    </p>
+                </div>
+
+                <!-- کارت همراه جادویی (تخم اژدها) -->
+                <div onclick="interactWithPet()" class="app-card p-4 bg-gradient-to-l from-[#FFFBEB] to-white border-2 border-[#FFCF48]/70 flex items-center gap-3.5 active:scale-98 transition cursor-pointer">
+                    <div id="pet-emoji" class="w-16 h-16 rounded-2xl bg-amber-100 text-4xl flex items-center justify-center shrink-0 anim-float">
+                        🥚
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[10px] font-extrabold text-[#8B5CF6] bg-purple-100 px-2 py-0.5 rounded-full">🐾 همراه جادویی</span>
+                            <span id="pet-stage-tag" class="text-[10px] font-bold text-amber-700">مرحله ۱ از ۴</span>
+                        </div>
+                        <h3 id="pet-title" class="font-title text-lg text-slate-800 truncate mt-0.5">تخم اژدهای رنگین‌کمان</h3>
+                        <p id="pet-desc" class="text-xs font-bold text-slate-500 truncate">با جمع کردن ۵۰ ستاره ترک می‌خوره!</p>
+                        <div class="w-full h-2 bg-amber-100 rounded-full overflow-hidden mt-1.5">
+                            <div id="pet-bar" class="h-full bg-gradient-to-r from-[#FFCF48] to-[#FF9A63] rounded-full transition-all duration-500" style="width: 15%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- کارت سرزمین فعال -->
+                <div class="app-card p-4 flex items-center justify-between gap-3 bg-gradient-to-l from-emerald-50/90 to-white border-2 border-[#51D6AC]/50">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div id="dash-land-icon" class="w-12 h-12 rounded-2xl bg-[#51D6AC] text-white text-2xl flex items-center justify-center shrink-0 shadow-sm">
+                            🌳
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-extrabold text-emerald-600">سرزمین فعال</div>
+                            <h4 id="dash-land-name" class="font-title text-lg text-slate-800 truncate">جنگل مهربانی</h4>
+                            <p id="dash-land-sub" class="text-xs font-bold text-slate-500">۰ از ۱۰ جعبه باز شده</p>
+                        </div>
+                    </div>
+                    <button onclick="openActiveLandMap()" class="btn-3d bg-[#51D6AC] border-emerald-600 text-white font-extrabold text-xs px-4 rounded-2xl shrink-0 cursor-pointer">
+                        نقشه 🗺️
+                    </button>
+                </div>
+
+                <!-- کارت هدیه روزانه -->
+                <div class="app-card p-4 flex items-center justify-between gap-3 bg-gradient-to-l from-amber-50/95 to-white border-2 border-[#FFCF48]/70">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-12 h-12 rounded-2xl bg-[#FFCF48]/30 text-2xl flex items-center justify-center shrink-0">
+                            🎁
+                        </div>
+                        <div class="min-w-0">
+                            <h4 class="font-title text-lg text-slate-800">هدیه روزانه</h4>
+                            <p id="daily-gift-desc" class="text-xs font-bold text-slate-500 truncate">هر روز ۱۰ ستاره هدیه بگیر!</p>
+                        </div>
+                    </div>
+                    <button id="daily-gift-btn" onclick="claimDailyGift()" class="btn-3d bg-[#FFCF48] border-amber-500 text-slate-900 font-extrabold text-xs px-3.5 rounded-2xl shrink-0 cursor-pointer">
+                        دریافت ⭐۱۰
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== ۲. صفحه ۱۰ سرزمین ==================== -->
+            <section id="view-lands" class="m-view hidden space-y-3.5 view-enter">
+                <div class="text-center pb-1">
+                    <span class="inline-block bg-purple-100 text-[#8B5CF6] font-extrabold text-xs px-3 py-1 rounded-full mb-1">🌍 ۱۰ سرزمین جادویی</span>
+                    <h2 class="font-title text-2xl text-slate-800">نقشه سرزمین‌ها</h2>
+                    <p class="text-xs font-bold text-slate-500">یک سرزمین انتخاب کن تا وارد مسیر ۱۰ جعبه‌اش بشی!</p>
+                </div>
+
+                <div id="lands-list" class="space-y-3"></div>
+            </section>
+
+            <!-- ==================== ۳. صفحه نقشه مراحل سرزمین ==================== -->
+            <section id="view-land-map" class="m-view hidden space-y-4 view-enter">
+                <div class="flex items-center justify-between gap-2">
+                    <button onclick="navigateTo('lands')" class="btn-3d bg-white border-slate-200 text-slate-700 font-extrabold text-xs px-3.5 rounded-2xl flex items-center gap-1.5 cursor-pointer">
+                        <span>➡️</span>
+                        <span>سرزمین‌ها</span>
+                    </button>
+                    <span id="land-map-counter" class="bg-white px-3.5 py-2 rounded-2xl border border-purple-200 font-extrabold text-xs text-[#8B5CF6]">
+                        ۰ از ۱۰ تکمیل شده
+                    </span>
+                </div>
+
+                <div id="land-map-header" class="rounded-[26px] p-5 text-white shadow-lg relative overflow-hidden"></div>
+
+                <div class="grid grid-cols-4 gap-1 bg-white p-2 rounded-2xl border border-purple-100 text-center text-[10px] font-extrabold text-slate-600">
+                    <div>✅ کامل‌شده</div>
+                    <div>🎁 آماده خراش</div>
+                    <div>🗝️ قابل خرید</div>
+                    <div>🔒 قفل</div>
+                </div>
+
+                <div id="mobile-stages-path" class="space-y-3"></div>
+            </section>
+
+            <!-- ==================== ۴. صفحه خراشیدن جعبه جادویی ==================== -->
+            <section id="view-scratch-box" class="m-view hidden space-y-4 view-enter">
+                <div class="flex items-center justify-between gap-2">
+                    <button onclick="openLandMap(appState.selectedLandId)" class="btn-3d bg-white border-slate-200 text-slate-700 font-extrabold text-xs px-3.5 rounded-2xl flex items-center gap-1.5 cursor-pointer">
+                        <span>➡️</span>
+                        <span>نقشه مراحل</span>
+                    </button>
+                    <div class="bg-amber-100 text-amber-800 font-extrabold px-3.5 py-2 rounded-2xl text-xs">
+                        کشف جعبه: <span id="scratch-pct-label">۰٪</span>
+                    </div>
+                </div>
+
+                <div class="app-card p-4 text-center space-y-3.5">
+                    <div>
+                        <span id="scratch-land-tag" class="inline-block bg-purple-100 text-[#8B5CF6] font-extrabold text-xs px-3 py-0.5 rounded-full">
+                            جنگل مهربانی
+                        </span>
+                        <h2 id="scratch-box-title" class="font-title text-2xl text-slate-800 mt-1">
+                            جعبه جادویی شماره ۱
+                        </h2>
+                        <p class="text-xs font-bold text-slate-500">
+                            انگشتت رو روی جعبه بکش تا جلد جادویی کنار بره! 🪄
+                        </p>
+                    </div>
+
+                    <!-- محفظه بزرگ لمسی خراشیدن -->
+                    <div id="scratch-box-container" class="relative w-full aspect-[4/3] rounded-[24px] overflow-hidden shadow-xl border-4 border-[#FFCF48] anim-glow bg-sky-50">
+                        <div id="scratch-art-layer" class="w-full h-full flex items-center justify-center"></div>
+                        <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full z-20 block"></canvas>
+                    </div>
+
+                    <!-- نوار پیشرفت خراشیدن -->
+                    <div class="w-full h-3.5 bg-purple-100 rounded-full overflow-hidden p-0.5">
+                        <div id="scratch-bar" class="h-full bg-gradient-to-r from-[#FFCF48] via-[#FF80AA] to-[#8B5CF6] rounded-full transition-all duration-150" style="width: 0%"></div>
+                    </div>
+
+                    <!-- پنل ورود به داستان پس از باز شدن -->
+                    <div id="scratch-done-panel" class="hidden space-y-2.5 pt-1">
+                        <div class="bg-emerald-50 border-2 border-emerald-200 text-emerald-800 font-extrabold py-2.5 px-3 rounded-2xl text-xs">
+                            🎉 آفرین! تصویر داستان «<span id="scratch-story-name"></span>» کشف شد!
+                        </div>
+                        <button id="open-discovered-story-btn" class="w-full btn-3d bg-gradient-to-r from-[#8B5CF6] to-[#EC4899] border-purple-800 text-white font-title text-xl rounded-2xl shadow-lg cursor-pointer">
+                            باز کردن و خواندن قصه 📖✨
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== ۵. صفحه داستان‌خوان ==================== -->
+            <section id="view-story-reader" class="m-view hidden space-y-4 view-enter">
+                <div class="flex items-center justify-between gap-2">
+                    <button onclick="exitReaderToMap()" class="btn-3d bg-white border-slate-200 text-slate-700 font-extrabold text-xs px-3.5 rounded-2xl flex items-center gap-1.5 cursor-pointer">
+                        <span>➡️</span>
+                        <span>بازگشت</span>
+                    </button>
+
+                    <div class="flex items-center gap-1 bg-white px-2.5 py-1 rounded-2xl border border-purple-200">
+                        <span class="text-xs font-bold text-slate-500 ml-1">فونت:</span>
+                        <button onclick="adjustReaderFont(-1)" class="w-9 h-9 rounded-xl bg-purple-50 active:bg-purple-200 font-black text-[#8B5CF6] text-sm cursor-pointer">آ-</button>
+                        <button onclick="adjustReaderFont(1)" class="w-9 h-9 rounded-xl bg-purple-50 active:bg-purple-200 font-black text-[#8B5CF6] text-sm cursor-pointer">آ+</button>
+                    </div>
+                </div>
+
+                <div class="app-card p-4 space-y-4">
+                    <div id="reader-svg-box" class="w-full aspect-[16/10] rounded-2xl overflow-hidden shadow-inner border-2 border-purple-100"></div>
+
+                    <div class="space-y-3 border-b-2 border-dashed border-purple-100 pb-3">
+                        <div>
+                            <span id="reader-tag" class="text-xs font-extrabold text-[#8B5CF6] bg-purple-100 px-2.5 py-0.5 rounded-full">داستان شماره ۱</span>
+                            <h2 id="reader-heading" class="font-title text-2xl text-slate-800 mt-1">عنوان داستان</h2>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button id="tts-play-btn" onclick="toggleAudioNarration()" class="flex-1 btn-3d bg-[#51D6AC] border-emerald-600 text-white font-extrabold text-xs px-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+                                <span id="tts-btn-icon" class="text-base">🎧</span>
+                                <span id="tts-btn-text">گوش دادن به قصه</span>
+                            </button>
+                            <select id="tts-rate-select" onchange="restartAudioIfPlaying()" class="h-12 bg-[#F8F5FF] border-2 border-purple-200 rounded-2xl px-2.5 text-xs font-extrabold text-slate-700 cursor-pointer">
+                                <option value="0.85">آرام</option>
+                                <option value="1" selected>عادی</option>
+                                <option value="1.2">تند</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="reader-body-text" class="space-y-3 text-slate-700 leading-loose font-medium text-base text-justify"></div>
+
+                    <div class="bg-[#FFFBEB] border-2 border-[#FFCF48] rounded-2xl p-3.5 flex items-start gap-2.5">
+                        <span class="text-2xl">💡</span>
+                        <div>
+                            <h4 class="font-extrabold text-amber-900 text-xs">پیام قشنگ این قصه:</h4>
+                            <p id="reader-moral-text" class="text-amber-800 font-bold text-xs mt-0.5 leading-relaxed"></p>
+                        </div>
+                    </div>
+
+                    <!-- تایمر ۶۰ ثانیه‌ای پاداش مطالعه -->
+                    <div class="bg-[#F8F5FF] border-2 border-purple-200/70 rounded-2xl p-3.5 space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-extrabold text-slate-800">🎁 هدیه مطالعه (+۲۰ ⭐)</span>
+                            <span id="study-timer-label" class="font-black text-[#8B5CF6]">۰ از ۶۰ ثانیه</span>
+                        </div>
+                        <div class="w-full h-3 bg-purple-100 rounded-full overflow-hidden p-0.5">
+                            <div id="study-timer-fill" class="h-full bg-gradient-to-r from-[#51D6AC] to-[#8B5CF6] rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <p id="study-timer-sub" class="text-xs font-bold text-slate-500">
+                            ۶۰ ثانیه قصه بخون یا گوش بده تا ۲۰ ستاره جایزه بگیری!
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-2.5 pt-1">
+                        <button onclick="startStageQuiz()" class="w-full btn-3d bg-gradient-to-r from-[#FF9A63] to-[#FF80AA] border-rose-500 text-white font-title text-lg rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+                            <span>🧩</span>
+                            <span>چالش سؤال قصه (+۱۰ ⭐)</span>
+                        </button>
+                        <button onclick="startStageMiniGame()" class="w-full btn-3d bg-gradient-to-r from-[#67C5FA] to-[#8B5CF6] border-indigo-600 text-white font-title text-lg rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+                            <span>🎮</span>
+                            <span>بازی فکری مرحله (+۱۵ ⭐)</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== ۶. صفحه آزمون داستان ==================== -->
+            <section id="view-quiz" class="m-view hidden space-y-4 view-enter">
+                <div class="app-card p-5 space-y-5">
+                    <div class="flex items-center justify-between">
+                        <span class="bg-orange-100 text-orange-700 font-extrabold text-xs px-3 py-1 rounded-full">🧩 معمای قصه</span>
+                        <button onclick="backToStoryReader()" class="text-slate-600 font-extrabold text-xs px-3 py-1.5 rounded-xl bg-slate-100 cursor-pointer">بازگشت ✖</button>
+                    </div>
+
+                    <div class="text-center space-y-2">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-100 text-3xl flex items-center justify-center">🦉</div>
+                        <h2 class="font-title text-2xl text-slate-800">سؤال جادویی</h2>
+                        <p id="quiz-q-text" class="text-slate-700 font-extrabold text-base leading-relaxed pt-1"></p>
+                    </div>
+
+                    <div id="quiz-opts" class="space-y-2.5"></div>
+                    <div id="quiz-result-msg" class="hidden p-3.5 rounded-2xl font-bold text-center text-xs leading-relaxed"></div>
+                </div>
+            </section>
+
+            <!-- ==================== ۷. صفحه مینی‌گیم‌های لمسی ==================== -->
+            <section id="view-minigame" class="m-view hidden space-y-4 view-enter">
+                <div class="app-card p-4 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span id="mg-badge" class="bg-sky-100 text-sky-700 font-extrabold text-xs px-3 py-1 rounded-full">🎮 بازی</span>
+                        <button onclick="backToStoryReader()" class="text-slate-600 font-extrabold text-xs px-3 py-1.5 rounded-xl bg-slate-100 cursor-pointer">بازگشت ✖</button>
+                    </div>
+
+                    <div class="text-center">
+                        <h2 id="mg-title" class="font-title text-2xl text-slate-800">عنوان بازی</h2>
+                        <p id="mg-desc" class="text-xs font-bold text-slate-500 mt-0.5">توضیح بازی</p>
+                    </div>
+
+                    <div id="mg-arena" class="bg-[#F8F5FF] rounded-3xl p-4 border-2 border-purple-100 min-h-[260px] flex flex-col items-center justify-center"></div>
+                </div>
+            </section>
+
+            <!-- ==================== ۸. صفحه مأموریت‌ها ==================== -->
+            <section id="view-missions" class="m-view hidden space-y-4 view-enter">
+                <div class="text-center">
+                    <span class="inline-block bg-amber-100 text-amber-800 font-extrabold text-xs px-3 py-1 rounded-full mb-1">🎯 جمع‌آوری ستاره</span>
+                    <h2 class="font-title text-2xl text-slate-800">مأموریت‌های من</h2>
+                    <p class="text-xs font-bold text-slate-500">ستاره جمع کن تا جعبه‌های جدید رو باز کنی!</p>
+                </div>
+
+                <div class="app-card p-4 bg-gradient-to-l from-[#FFFBEB] to-white border-2 border-[#FFCF48] space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-11 h-11 rounded-2xl bg-[#FFCF48] text-2xl flex items-center justify-center shrink-0">🎁</div>
+                            <div>
+                                <h3 id="mission-target-title" class="font-title text-lg text-slate-800">جعبه بعدی: شماره ۲</h3>
+                                <p id="mission-target-sub" class="text-xs font-bold text-slate-500">موجودی: ۱۵ ستاره</p>
+                            </div>
+                        </div>
+                        <button onclick="continueAdventure()" class="btn-3d bg-[#8B5CF6] border-purple-800 text-white font-extrabold text-xs px-4 rounded-2xl cursor-pointer">
+                            برو 🚀
+                        </button>
+                    </div>
+                    <div class="w-full h-3 bg-amber-100 rounded-full overflow-hidden p-0.5">
+                        <div id="mission-target-bar" class="h-full bg-gradient-to-r from-[#FFCF48] to-[#FF9A63] rounded-full transition-all duration-500" style="width: 50%"></div>
+                    </div>
+                </div>
+
+                <div id="missions-container" class="space-y-2.5"></div>
+            </section>
+
+            <!-- ==================== ۹. صفحه تالار افتخارات ==================== -->
+            <section id="view-trophies" class="m-view hidden space-y-4 view-enter">
+                <div class="text-center">
+                    <div class="text-4xl mb-1 anim-bounce">🏆</div>
+                    <h2 class="font-title text-2xl text-slate-800">تالار افتخارات من</h2>
+                    <div class="mt-1.5 inline-block bg-white px-4 py-1 rounded-full border-2 border-[#FFCF48] font-extrabold text-xs text-amber-800">
+                        مدال‌های کسب‌شده: <span id="trophies-summary">۰ از ۸</span>
+                    </div>
+                </div>
+
+                <div id="trophies-list" class="grid grid-cols-2 gap-3"></div>
+            </section>
+
+            <!-- ==================== ۱۰. صفحه کتابخانه طلایی ==================== -->
+            <section id="view-library" class="m-view hidden space-y-4 view-enter">
+                <div class="text-center">
+                    <span class="inline-block bg-pink-100 text-pink-700 font-extrabold text-xs px-3 py-1 rounded-full mb-1">📚 گنجینه قصه‌ها</span>
+                    <h2 class="font-title text-2xl text-slate-800">کتابخانه طلایی من</h2>
+                    <p class="text-xs font-bold text-slate-500">داستان‌های کشف‌شده تو همیشه اینجا هستند!</p>
+                </div>
+
+                <div id="library-list" class="grid grid-cols-2 gap-3"></div>
+            </section>
+
+            <!-- ==================== ۱۱. صفحه پروفایل کودک ==================== -->
+            <section id="view-profile" class="m-view hidden space-y-4 view-enter">
+                <div class="app-card p-5 space-y-4 text-center">
+                    <h2 class="font-title text-2xl text-slate-800">پروفایل قهرمان کوچولو</h2>
+
+                    <!-- پیش‌نمایش آواتار یا عکس انتخاب‌شده در پروفایل -->
+                    <div class="flex flex-col items-center justify-center">
+                        <div id="profile-live-avatar" class="w-24 h-24 rounded-full bg-gradient-to-br from-[#FFCF48] to-[#FF9A63] border-4 border-purple-100 shadow-md flex items-center justify-center overflow-hidden text-5xl">
+                            🦊
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5 text-right">
+                        <label class="block font-extrabold text-slate-700 text-xs">نام مستعار:</label>
+                        <input id="edit-name-input" type="text" maxlength="20" class="w-full px-4 py-3 rounded-2xl bg-[#F8F5FF] border-2 border-purple-200 font-extrabold text-base text-slate-800">
+                    </div>
+
+                    <div class="space-y-2 text-right">
+                        <div class="flex items-center justify-between gap-2">
+                            <label class="block font-extrabold text-slate-700 text-xs">انتخاب آواتار یا عکس:</label>
+                            <label for="profile-photo-input" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#67C5FA] to-[#8B5CF6] text-white font-extrabold text-xs flex items-center gap-1.5 shadow-sm active:scale-95 transition cursor-pointer">
+                                <span>📷</span>
+                                <span>تغییر عکس از گوشی</span>
+                            </label>
+                            <input
+                                id="profile-photo-input"
+                                type="file"
+                                accept="image/*"
+                                class="hidden"
+                                onchange="handlePhotoUpload(event, 'profile')"
+                            >
+                        </div>
+                        <div id="edit-avatars-grid" class="grid grid-cols-4 gap-2"></div>
+                    </div>
+
+                    <button onclick="saveProfile()" class="w-full btn-3d bg-[#51D6AC] border-emerald-600 text-white font-title text-xl rounded-2xl cursor-pointer">
+                        ذخیره تغییرات ✅
+                    </button>
+
+                    <button onclick="reopenOnboarding()" class="w-full min-h-[42px] bg-purple-50 text-[#8B5CF6] font-extrabold text-xs rounded-2xl border border-purple-200 cursor-pointer">
+                        نمایش دوباره صفحه خوشامدگویی اول ورود ✨
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== ۱۲. صفحه تنظیمات و پنل والدین ==================== -->
+            <section id="view-settings" class="m-view hidden space-y-4 view-enter">
+                <div class="app-card p-4 space-y-3.5">
+                    <h2 class="font-title text-2xl text-slate-800">⚙️ تنظیمات اپلیکیشن</h2>
+
+                    <div class="flex items-center justify-between p-3 bg-[#F8F5FF] rounded-2xl">
+                        <div>
+                            <div class="font-extrabold text-slate-800 text-xs">افکت‌های صوتی</div>
+                            <div class="text-[11px] font-bold text-slate-500">صدای خش‌خش و جرنگ ستاره</div>
+                        </div>
+                        <button id="btn-toggle-sound" onclick="flipSetting('sound')" class="min-h-[42px] px-4 rounded-xl font-extrabold text-xs cursor-pointer">
+                            روشن 🔊
+                        </button>
+                    </div>
+
+                    <div class="flex items-center justify-between p-3 bg-[#F8F5FF] rounded-2xl">
+                        <div>
+                            <div class="font-extrabold text-slate-800 text-xs">ذرات و انیمیشن‌ها</div>
+                            <div class="text-[11px] font-bold text-slate-500">ستاره‌های زیر انگشت و حرکت‌ها</div>
+                        </div>
+                        <button id="btn-toggle-anim" onclick="flipSetting('animations')" class="min-h-[42px] px-4 rounded-xl font-extrabold text-xs cursor-pointer">
+                            روشن ✨
+                        </button>
+                    </div>
+                </div>
+
+                <!-- پنل والدین -->
+                <div class="app-card p-4 space-y-3 border-2 border-purple-200">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-title text-xl text-slate-800">👨‍👩‍👧‍👦 پنل والدین</h3>
+                        <span class="text-[11px] font-extrabold bg-purple-100 text-[#8B5CF6] px-2.5 py-0.5 rounded-full">گزارش مطالعه</span>
+                    </div>
+
+                    <div id="parent-gate" class="bg-[#F8F5FF] p-4 rounded-2xl text-center space-y-2.5">
+                        <p class="font-bold text-slate-700 text-xs">برای باز کردن بخش والدین حاصل را وارد کنید:</p>
+                        <div id="parent-math-q" class="font-title text-xl text-[#8B5CF6]">۶ + ۵ = ؟</div>
+                        <div class="flex items-center justify-center gap-2">
+                            <input id="parent-math-in" type="number" inputmode="numeric" class="w-20 h-11 text-center rounded-xl border-2 border-purple-200 font-black text-base" placeholder="پاسخ">
+                            <button onclick="checkParentGate()" class="btn-3d bg-[#8B5CF6] border-purple-800 text-white font-bold px-4 rounded-xl text-xs cursor-pointer">ورود</button>
+                        </div>
+                    </div>
+
+                    <div id="parent-stats-panel" class="hidden space-y-3">
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="bg-purple-50 p-2.5 rounded-2xl">
+                                <div class="text-[11px] font-bold text-slate-500">زمان مطالعه</div>
+                                <div id="p-stat-time" class="font-title text-base text-[#8B5CF6] mt-0.5">۰ دقیقه</div>
+                            </div>
+                            <div class="bg-emerald-50 p-2.5 rounded-2xl">
+                                <div class="text-[11px] font-bold text-slate-500">قصه‌ها</div>
+                                <div id="p-stat-stories" class="font-title text-base text-emerald-600 mt-0.5">۰ از ۱۰۰</div>
+                            </div>
+                            <div class="bg-amber-50 p-2.5 rounded-2xl">
+                                <div class="text-[11px] font-bold text-slate-500">آزمون‌ها</div>
+                                <div id="p-stat-quiz" class="font-title text-base text-amber-600 mt-0.5">۰</div>
+                            </div>
+                        </div>
+
+                        <button id="btn-reset-all" onclick="handleResetAll()" class="w-full min-h-[44px] bg-rose-100 text-rose-700 font-extrabold text-xs rounded-xl cursor-pointer">
+                            بازنشانی کامل پیشرفت بازی 🗑️
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- نوار ناوبری پایین صفحه چسبان (Fixed Bottom Tab Bar)               -->
+        <!-- ================================================================= -->
+        <nav id="bottom-tab-bar" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 bg-white/95 backdrop-blur-md border-t-2 border-purple-100 px-2 pt-1.5 shadow-[0_-6px_20px_rgba(139,92,246,0.1)]" style="padding-bottom: calc(8px + var(--safe-bottom));">
+            <div class="grid grid-cols-4 gap-1.5">
+                <button onclick="navigateTo('dashboard')" data-tab="dashboard" class="tab-item min-h-[54px] rounded-2xl flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
+                    <span class="text-2xl leading-none">🏠</span>
+                    <span class="text-[11px] font-extrabold">خانه</span>
+                </button>
+
+                <button onclick="navigateTo('lands')" data-tab="lands" class="tab-item min-h-[54px] rounded-2xl flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
+                    <span class="text-2xl leading-none">🗺️</span>
+                    <span class="text-[11px] font-extrabold">سرزمین‌ها</span>
+                </button>
+
+                <button onclick="navigateTo('missions')" data-tab="missions" class="tab-item min-h-[54px] rounded-2xl flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
+                    <span class="text-2xl leading-none">🎯</span>
+                    <span class="text-[11px] font-extrabold">مأموریت</span>
+                </button>
+
+                <button onclick="navigateTo('trophies')" data-tab="trophies" class="tab-item min-h-[54px] rounded-2xl flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
+                    <span class="text-2xl leading-none">🏆</span>
+                    <span class="text-[11px] font-extrabold">افتخارات</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- ================================================================= -->
+        <!-- مودال راهنمای جعبه‌های قفل و جشن‌ها                               -->
+        <!-- ================================================================= -->
+        <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+            <div class="bg-white w-full max-w-[360px] rounded-[28px] p-5 border-4 border-[#FFCF48] shadow-2xl text-center space-y-4">
+                <div id="info-modal-icon" class="w-16 h-16 mx-auto rounded-2xl bg-amber-100 text-4xl flex items-center justify-center anim-bounce">🔒</div>
+                <h3 id="info-modal-title" class="font-title text-2xl text-slate-800">عنوان پیام</h3>
+                <p id="info-modal-body" class="text-slate-600 font-bold text-xs leading-relaxed">متن پیام</p>
+                <div id="info-modal-actions" class="flex flex-col gap-2 pt-1"></div>
+            </div>
+        </div>
+
+        <!-- پیام شناور کوچک (Toast) -->
+        <div id="toast-pill" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[380px] bg-slate-900/95 text-white px-4 py-3 rounded-2xl shadow-2xl font-extrabold text-xs pointer-events-none opacity-0 transition-opacity duration-300 flex items-center justify-center gap-2 text-center border border-white/15">
+            <span id="toast-icon" class="text-lg">✨</span>
+            <span id="toast-text">پیام</span>
+        </div>
+
+    </div>
+
+    <script>
+        // =====================================================================
+        // ۱. توابع کمکی فارسی‌سازی اعداد و ذخیره محلی
+        // =====================================================================
+        function toPersianDigits(num) {
+            const persian = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+            return String(num).replace(/\d/g, d => persian[d]);
+        }
+
+        // آواتارهای شخصیت کودک (روباه، خرگوش، اژدها، تک‌شاخ، ستاره، گربه، خرس، ربات)
+        const AVATARS = ['🦊', '🐰', '🐉', '🦄', '⭐', '🐱', '🐻', '🤖'];
+
+        // رندر محتوای آواتار (عکس آپلودشده از گوشی یا ایموجی شخصیت)
+        function renderAvatarContent(containerEl, avatarValue, customPhotoUrl) {
+            if (!containerEl) return;
+            if (customPhotoUrl) {
+                containerEl.innerHTML = `<img src="${customPhotoUrl}" alt="عکس پروفایل" class="w-full h-full object-cover">`;
+            } else {
+                containerEl.textContent = avatarValue || '🦊';
+            }
+        }
+
+        const LANDS_CONFIG = [
+            { id: 1, name: "جنگل مهربانی", icon: "🌳", range: [1, 10], theme: "دوستی، بخشندگی و کمک به حیوانات جنگل", grad: "from-[#51D6AC] to-emerald-600", sky: "#DCFCE7", ground: "#4ADE80", accent: "#16A34A", chars: ["🐰 خرگوش پنبه‌دُم", "🐻 خرس تپلی", "🐿️ سنجاب فندقی", "🐢 لاک‌پشت دانا", "🦉 جغد مهربان", "🦌 آهوی تیزپا", "🦔 جوجه‌تیغی کوچولو", "🦋 پروانه آبی", "🐥 جوجه طلایی", "🦊 روباه هنرمند"] },
+            { id: 2, name: "شهر آبنبات‌ها", icon: "🍭", range: [11, 20], theme: "شادی، نظم، بهداشت و تقسیم خوراکی‌ها", grad: "from-[#FF80AA] to-rose-500", sky: "#FCE7F3", ground: "#F472B6", accent: "#DB2777", chars: ["🧁 کاپ‌کیک شاد", "🍩 دونات گردالی", "🍓 توت‌فرنگی ناز", "🍦 بستنی رنگین", "🍪 بیسکویت خندان", "🍯 عسل طلایی", "🍉 هندوانه شیرین", "🍒 گیلاس دوقلو", "🍫 شکلات مهربان", "🎂 کیک جشن"] },
+            { id: 3, name: "اقیانوس اسرارآمیز", icon: "🐳", range: [21, 30], theme: "شجاعت، کنجکاوی و حفاظت از دریاها", grad: "from-[#67C5FA] to-blue-600", sky: "#E0F2FE", ground: "#38BDF8", accent: "#0284C7", chars: ["🐬 دلفین بازیگوش", "🐙 اختاپوس نقاش", "🐢 لاک‌پشت دریایی", "🦀 خرچنگ کوچولو", "🐠 ماهی رنگین‌کمان", "🐳 نهنگ آبی مهربان", "🌟 ستاره دریایی", "🦭 فک خندان", "🐚 صدف مروارید", "🐧 پنگوئن کاشف"] },
+            { id: 4, name: "کهکشان ستاره‌ها", icon: "🚀", range: [31, 40], theme: "علم، تخیل، سؤال پرسیدن و سفر فضایی", grad: "from-[#8B5CF6] to-indigo-700", sky: "#EDE9FE", ground: "#818CF8", accent: "#4F46E5", chars: ["👩‍🚀 فضانورد کوچولو", "👽 موجود فضایی سبز", "🤖 ربات ستاره‌شناس", "☄️ ستاره دنباله‌دار", "🌙 ماه مهربان", "🪐 سیاره حلقه‌دار", "🛸 سفینه نورانی", "☀️ خورشید خانم", "🔭 تلسکوپ جادویی", "👾 هیولای مهربان فضا"] },
+            { id: 5, name: "قصر یخی", icon: "❄️", range: [41, 50], theme: "صبر، آرامش، تلاش و کنترل خشم", grad: "from-cyan-400 to-sky-600", sky: "#ECFEFF", ground: "#67E8F9", accent: "#0891B2", chars: ["⛄ آدم‌برفی خندان", "🐻‍❄️ خرس قطبی", "🐧 پنگوئن اسکیت‌باز", "🦌 گوزن شمالی", "❄️ دانه برف بلوری", "🦭 توله فک سفید", "🦉 جغد برفی", "🏔️ کوه یخی دانا", "🧣 شال‌گردن گرم", "👑 شاهزاده برفی"] },
+            { id: 6, name: "جزیره دایناسورها", icon: "🦕", range: [51, 60], theme: "همکاری، احترام به طبیعت و کشف تاریخ", grad: "from-lime-500 to-green-700", sky: "#ECFCCB", ground: "#84CC16", accent: "#4D7C0F", chars: ["🦕 دایناسور گردن‌دراز", "🦖 تیری کوچولو", "🥚 تخم دایناسور", "🌋 آتشفشان مهربان", "🌴 درخت نخل کهن", "🦎 مارمولک پرنده", "🐢 لاک‌پشت غول‌پیکر", "🦴 فسیل اسرارآمیز", "🌿 سرخس جادویی", "🐊 تمساح خندان"] },
+            { id: 7, name: "شهر ربات‌ها", icon: "🤖", range: [61, 70], theme: "خلاقیت، ساختن ابزارها و حل مسئله", grad: "from-slate-500 to-indigo-600", sky: "#F1F5F9", ground: "#94A3B8", accent: "#475569", chars: ["🤖 ربات پیچ‌گوشتی", "🦾 بازوی هوشمند", "⚙️ چرخ‌دنده طلایی", "🔋 باتری پرانرژی", "🚁 پهپاد کوچولو", "🚗 ماشین خورشیدی", "💡 لامپ ایده‌ها", "🧲 آهنربای بازیگوش", "🛰️ ماهواره مهربان", "🖥️ کامپیوتر دانا"] },
+            { id: 8, name: "پادشاهی ابرها", icon: "☁️", range: [71, 80], theme: "آرزوهای بزرگ، امید و اعتمادبه‌نفس", grad: "from-sky-400 to-purple-500", sky: "#F0F9FF", ground: "#BAE6FD", accent: "#0369A1", chars: ["☁️ ابر پنبه‌ای", "🌈 رنگین‌کمان هفت‌رنگ", "🎈 بادکنک آرزوها", "🕊️ کبوتر سفید", "🪁 بادبادک رنگی", "🌬️ نسیم بهاری", "⚡ جرقه بازیگوش", "🦢 قوهای آسمانی", "🏰 قلعه ابری", "🧚‍♀️ فرشته باران"] },
+            { id: 9, name: "دهکده جادوگران", icon: "🪄", range: [81, 90], theme: "تفکر، حل معما و قدرت تخیل سازنده", grad: "from-fuchsia-500 to-purple-800", sky: "#FAE8FF", ground: "#E879F9", accent: "#A21CAF", chars: ["🧙‍♂️ جادوگر مهربان", "🪄 چوب‌دستی ستاره‌ای", "🔮 گوی بلورین", "🐈‍⬛ گربه دانا", "📜 طومار معماها", "🧪 معجون خنده", "🎩 کلاه شعبده‌بازی", "🕯️ شمع راهنما", "🗝️ کلید طلایی", "📖 کتاب طلسم‌های خوب"] },
+            { id: 10, name: "قصر قهرمانان", icon: "👑", range: [91, 100], theme: "شجاعت، مسئولیت‌پذیری و جشن قهرمانی", grad: "from-[#FFCF48] via-[#FF9A63] to-rose-500", sky: "#FEF3C7", ground: "#FBBF24", accent: "#B45309", chars: ["👑 تاج قهرمانی", "🛡️ سپر مهربانی", "🦁 شیر شجاع", "🦅 عقاب تیزبین", "🐎 اسب بال‌دار", "🎺 شیپور پیروزی", "🏆 جام طلایی", "🎖️ نشان افتخار", "🌟 ستاره راهنما", "🎉 قهرمان بزرگ سرزمین"] }
+        ];
+
+        function getBoxCost(stageId) {
+            if (stageId === 1) return 0;
+            if (stageId <= 20) return 30;
+            if (stageId <= 40) return 35;
+            if (stageId <= 60) return 40;
+            if (stageId <= 80) return 45;
+            return 50;
+        }
+
+        // ساخت تصویر وکتور اختصاصی (SVG) برای هر یک از ۱۰۰ مرحله
+        function buildStageSVG(stageId, land, charEmoji, charName) {
+            const seed = stageId * 37;
+            const sunX = 55 + (seed % 280);
+            const hill1 = 90 + (seed % 140);
+            const hill2 = 240 + ((seed * 3) % 120);
+            const star1X = 45 + ((seed * 7) % 300);
+            const star2X = 65 + ((seed * 11) % 280);
+
+            return `
+            <svg viewBox="0 0 400 260" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="bgGrad-${stageId}" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="${land.sky}"/>
+                        <stop offset="100%" stop-color="#FFFFFF"/>
+                    </linearGradient>
+                </defs>
+                <rect width="400" height="260" fill="url(#bgGrad-${stageId})"/>
+                <circle cx="${sunX}" cy="52" r="28" fill="#FFCF48" opacity="0.85"/>
+                <circle cx="${sunX}" cy="52" r="20" fill="#FACC15"/>
+                <g fill="#FFFFFF" opacity="0.85">
+                    <circle cx="80" cy="48" r="16"/><circle cx="98" cy="45" r="20"/><circle cx="116" cy="49" r="15"/>
+                    <circle cx="285" cy="65" r="14"/><circle cx="302" cy="62" r="18"/><circle cx="318" cy="66" r="13"/>
+                </g>
+                <ellipse cx="${hill1}" cy="255" rx="190" ry="78" fill="${land.ground}" opacity="0.65"/>
+                <ellipse cx="${hill2}" cy="260" rx="185" ry="72" fill="${land.ground}"/>
+                <circle cx="200" cy="128" r="56" fill="#FFFFFF" opacity="0.92" stroke="${land.accent}" stroke-width="4" stroke-dasharray="10 6"/>
+                <text x="200" y="148" font-size="68" text-anchor="middle">${charEmoji}</text>
+                <text x="${star1X}" y="95" font-size="20">✨</text>
+                <text x="${star2X}" y="165" font-size="18">⭐</text>
+                <rect x="85" y="206" width="230" height="34" rx="17" fill="#FFFFFF" opacity="0.95" stroke="${land.accent}" stroke-width="2"/>
+                <text x="200" y="228" font-size="14" font-weight="bold" fill="#1E1B4B" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif">${charName}</text>
+            </svg>`;
+        }
+
+        // تولید محتوای کامل ۱۰۰ مرحله
+        const STAGES_DB = (() => {
+            const list = [];
+            const gameTypes = ['memory', 'hidden', 'puzzle', 'paint'];
+
+            for (let id = 1; id <= 100; id++) {
+                const land = LANDS_CONFIG.find(l => id >= l.range[0] && id <= l.range[1]);
+                const localIdx = (id - 1) % 10;
+                const charFull = land.chars[localIdx];
+                const charEmoji = charFull.split(' ')[0];
+                const charName = charFull.substring(charFull.indexOf(' ') + 1);
+                const cost = getBoxCost(id);
+
+                let title = `ماجرای ${charName} در ${land.name}`;
+                let paragraphs = [
+                    `یکی بود یکی نبود، در سرزمین زیبای «${land.name}»، دوست مهربان و کنجکاوی به نام «${charName}» زندگی می‌کرد. او هر روز صبح با لبخند از خواب بیدار می‌شد و به دنبال یاد گرفتن چیزهای تازه و کمک به دوستانش می‌رفت.`,
+                    `یک روز در مرحله شماره ${toPersianDigits(id)}، ${charName} متوجه شد یکی از ساکنان ${land.name} به کمک نیاز دارد. اگرچه انجام این کار نیاز به دقت و حوصله داشت، اما ${charName} ناامید نشد و با فکر کردن و مشورت با دوستانش بهترین راه را پیدا کرد.`,
+                    `در پایان آن روز قشنگ، همه اهالی ${land.name} برای ${charName} دست زدند و جشن گرفتند. ${charName} فهمید که با مهربانی، پشتکار و همکاری می‌توان سخت‌ترین کارها را هم به یک خاطره شیرین تبدیل کرد!`
+                ];
+                let moral = `در ${land.name} یاد گرفتیم که ${land.theme} کلید موفقیت و شادی است.`;
+                let quiz = {
+                    question: `شخصیت اصلی داستان شماره ${toPersianDigits(id)} در «${land.name}» چه کسی بود؟`,
+                    options: [
+                        `${charEmoji} ${charName}`,
+                        `🐉 اژدهای خواب‌آلود`,
+                        `🚗 ماشین مسابقه‌ای`
+                    ],
+                    correctIndex: 0
+                };
+
+                if (id === 1) {
+                    title = "خرگوش پنبه‌دُم و هویج طلایی";
+                    paragraphs = [
+                        "یکی بود یکی نبود، در جنگل مهربانی خرگوش کوچولویی به نام «پنبه‌دُم» زندگی می‌کرد که عاشق دویدن در دشت و پیدا کردن هویج‌های ترد و شیرین بود.",
+                        "یک روز صبح، پنبه‌دُم پشت یک بوته تمشک، هویج بزرگ و درخشانی پیدا کرد که مثل طلا برق می‌زد! اما ناگهان دید سنجاب کوچولو و لاک‌پشت مهربان کنار رودخانه نشسته‌اند و گرسنه‌اند.",
+                        "پنبه‌دُم با لبخند هویج طلایی را به سه قسمت مساوی تقسیم کرد و به دوستانش داد. آن روز طعم هویج برای هر سه تایشان شیرین‌تر از همیشه بود!"
+                    ];
+                    moral = "بخشندگی و تقسیم کردن شادی‌ها با دوستان، بهترین هدیه دنیاست!";
+                    quiz = {
+                        question: "خرگوش پنبه‌دُم با هویج طلایی چه کار کرد؟",
+                        options: [
+                            "آن را با سنجاب و لاک‌پشت تقسیم کرد",
+                            "تنهایی زیر درخت قایم کرد",
+                            "آن را در رودخانه انداخت"
+                        ],
+                        correctIndex: 0
+                    };
+                }
+
+                list.push({
+                    id,
+                    landId: land.id,
+                    landName: land.name,
+                    landIcon: land.icon,
+                    landGrad: land.grad,
+                    charEmoji,
+                    charName,
+                    title,
+                    cost,
+                    paragraphs,
+                    moral,
+                    quiz,
+                    gameType: gameTypes[(id - 1) % gameTypes.length],
+                    svg: buildStageSVG(id, land, charEmoji, charName)
+                });
+            }
+            return list;
+        })();
+
+        // =====================================================================
+        // ۲. مدیریت وضعیت (State) و ذخیره‌سازی محلی (localStorage)
+        // =====================================================================
+        const STORAGE_KEY = 'magic_boxes_mobile_v2';
+
+        const defaultState = {
+            onboardingCompleted: false,
+            name: 'قهرمان کوچولو',
+            avatar: '🦊',
+            customPhoto: '',
+            stars: 15,
+            totalStarsEarned: 15,
+            unlockedBoxes: [1],
+            scratchedBoxes: [],
+            completedBoxes: [],
+            rewardedStudyStories: [],
+            rewardedQuizzes: [],
+            rewardedGames: [],
+            storyTimers: {},
+            totalStudySeconds: 0,
+            lastDailyClaimDate: '',
+            selectedLandId: 1,
+            activeStageId: 1,
+            readerFontSize: 16,
+            settings: {
+                sound: true,
+                animations: true
+            }
+        };
+
+        let appState = loadState();
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        ...defaultState,
+                        ...parsed,
+                        settings: { ...defaultState.settings, ...(parsed.settings || {}) }
+                    };
+                }
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(defaultState));
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {}
+        }
+
+        // =====================================================================
+        // ۳. سیستم صوتی داخلی (Web Audio API) بدون نیاز به فایل خارجی
+        // =====================================================================
+        let audioCtx = null;
+        let lastScratchTick = 0;
+
+        function ensureAudio() {
+            if (!appState.settings.sound) return null;
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function triggerHaptic(ms = 12) {
+            try {
+                if (navigator.vibrate) navigator.vibrate(ms);
+            } catch (e) {}
+        }
+
+        function playScratchSound() {
+            const now = Date.now();
+            if (now - lastScratchTick < 95) return;
+            lastScratchTick = now;
+
+            const ctx = ensureAudio();
+            if (!ctx) return;
+            try {
+                const len = Math.floor(ctx.sampleRate * 0.05);
+                const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+                const ch = buf.getChannelData(0);
+                for (let i = 0; i < len; i++) {
+                    ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.45));
+                }
+                const src = ctx.createBufferSource();
+                src.buffer = buf;
+
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = 1800;
+
+                const gain = ctx.createGain();
+                gain.gain.value = 0.07;
+
+                src.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+                src.start();
+            } catch (e) {}
+        }
+
+        function playStarChime() {
+            triggerHaptic(25);
+            const ctx = ensureAudio();
+            if (!ctx) return;
+            try {
+                [587.33, 880, 1174.66].forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.07);
+                    gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.07);
+                    gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + idx * 0.07 + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.07 + 0.35);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + idx * 0.07);
+                    osc.stop(ctx.currentTime + idx * 0.07 + 0.36);
+                });
+            } catch (e) {}
+        }
+
+        function playCelebrationFanfare() {
+            triggerHaptic([35, 45, 70]);
+            const ctx = ensureAudio();
+            if (!ctx) return;
+            try {
+                [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.09);
+                    gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.09);
+                    gain.gain.exponentialRampToValueAtTime(0.16, ctx.currentTime + idx * 0.09 + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.09 + 0.45);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + idx * 0.09);
+                    osc.stop(ctx.currentTime + idx * 0.09 + 0.46);
+                });
+            } catch (e) {}
+        }
+
+        function spawnSparkles(x, y, count = 6) {
+            if (!appState.settings.animations) return;
+            const icons = ['✨', '⭐', '🌟', '💫', '💖'];
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'touch-sparkle';
+                el.textContent = icons[Math.floor(Math.random() * icons.length)];
+                el.style.fontSize = (15 + Math.random() * 9) + 'px';
+                el.style.left = (x - 10) + 'px';
+                el.style.top = (y - 10) + 'px';
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 25 + Math.random() * 45;
+                el.style.setProperty('--dx', (Math.cos(angle) * dist) + 'px');
+                el.style.setProperty('--dy', (Math.sin(angle) * dist - 18) + 'px');
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 650);
+            }
+        }
+
+        function addStars(amount, reasonText) {
+            appState.stars += amount;
+            appState.totalStarsEarned += amount;
+            saveState();
+            updateGlobalHeader();
+            playStarChime();
+            showToast(`+${toPersianDigits(amount)} ستاره جادویی! ${reasonText}`, '⭐');
+        }
+
+        // =====================================================================
+        // ۴. ناوبری و به‌روزرسانی رابط کاربری
+        // =====================================================================
+        let currentView = 'dashboard';
+        let studyTimerInterval = null;
+
+        function navigateTo(viewId) {
+            if (currentView === 'story-reader' && viewId !== 'story-reader') {
+                stopStudyTimer();
+                stopAudioNarration();
+            }
+
+            currentView = viewId;
+            document.querySelectorAll('.m-view').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`view-${viewId}`);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // برجسته کردن تب فعال پایین صفحه
+            const tabMap = {
+                'dashboard': 'dashboard',
+                'lands': 'lands',
+                'land-map': 'lands',
+                'scratch-box': 'lands',
+                'story-reader': 'lands',
+                'quiz': 'lands',
+                'minigame': 'lands',
+                'missions': 'missions',
+                'trophies': 'trophies'
+            };
+            const activeTab = tabMap[viewId] || '';
+            document.querySelectorAll('.tab-item').forEach(btn => {
+                if (btn.dataset.tab === activeTab) {
+                    btn.classList.add('bg-purple-100', 'text-[#8B5CF6]');
+                    btn.classList.remove('text-slate-500');
+                } else {
+                    btn.classList.remove('bg-purple-100', 'text-[#8B5CF6]');
+                    btn.classList.add('text-slate-500');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (viewId === 'dashboard') renderDashboard();
+            if (viewId === 'lands') renderLandsList();
+            if (viewId === 'missions') renderMissionsView();
+            if (viewId === 'trophies') renderTrophiesView();
+            if (viewId === 'library') renderLibraryView();
+            if (viewId === 'profile') renderProfileView();
+            if (viewId === 'settings') renderSettingsView();
+        }
+
+        function updateGlobalHeader() {
+            renderAvatarContent(document.getElementById('top-avatar'), appState.avatar, appState.customPhoto);
+            document.getElementById('top-name').textContent = appState.name;
+            document.getElementById('top-stars-count').textContent = toPersianDigits(appState.stars);
+
+            const discoveredCount = appState.scratchedBoxes.length;
+            let rank = 'کاوشگر تازه‌کار';
+            if (discoveredCount >= 80) rank = 'قهرمان افسانه‌ای';
+            else if (discoveredCount >= 50) rank = 'جادوگر قصه‌ها';
+            else if (discoveredCount >= 20) rank = 'ماجراجوی شجاع';
+            else if (discoveredCount >= 5) rank = 'کاشف ستاره‌ها';
+            document.getElementById('top-rank').textContent = rank;
+
+            const badgeDot = document.getElementById('library-badge-dot');
+            if (discoveredCount > 0) {
+                badgeDot.classList.remove('hidden');
+                badgeDot.textContent = toPersianDigits(discoveredCount);
+            } else {
+                badgeDot.classList.add('hidden');
+            }
+        }
+
+        // =====================================================================
+        // ۵. رندر صفحه خانه (Dashboard)
+        // =====================================================================
+        function getNextTargetStage() {
+            const unScratched = appState.unlockedBoxes.find(id => !appState.scratchedBoxes.includes(id));
+            if (unScratched) return STAGES_DB.find(s => s.id === unScratched);
+
+            const unCompleted = appState.scratchedBoxes.find(id => !appState.completedBoxes.includes(id));
+            if (unCompleted) return STAGES_DB.find(s => s.id === unCompleted);
+
+            for (let i = 1; i <= 100; i++) {
+                if (!appState.unlockedBoxes.includes(i)) return STAGES_DB.find(s => s.id === i);
+            }
+            return STAGES_DB[0];
+        }
+
+        function renderDashboard() {
+            updateGlobalHeader();
+            const nextStage = getNextTargetStage();
+            const isUnlocked = appState.unlockedBoxes.includes(nextStage.id);
+            const isScratched = appState.scratchedBoxes.includes(nextStage.id);
+
+            document.getElementById('dash-greeting').textContent = `سلام ${appState.name}! آماده ماجراجویی؟`;
+            if (!isUnlocked) {
+                document.getElementById('dash-next-hint').textContent = `جعبه شماره ${toPersianDigits(nextStage.id)} (${nextStage.landName}) منتظر توست!`;
+            } else if (!isScratched) {
+                document.getElementById('dash-next-hint').textContent = `جعبه شماره ${toPersianDigits(nextStage.id)} آماده خراشیدن است! 🪄`;
+            } else {
+                document.getElementById('dash-next-hint').textContent = `قصه «${nextStage.title}» منتظر توست! 📖`;
+            }
+
+            const discoveredCount = appState.scratchedBoxes.length;
+            const medalsCount = computeEarnedMedals().filter(m => m.earned).length;
+            document.getElementById('stat-stories-mobile').textContent = `${toPersianDigits(discoveredCount)} از ۱۰۰`;
+            document.getElementById('stat-medals-mobile').textContent = `${toPersianDigits(medalsCount)} مدال`;
+            document.getElementById('stat-level-mobile').textContent = toPersianDigits(nextStage.id);
+
+            document.getElementById('overall-pct-badge').textContent = `${toPersianDigits(discoveredCount)}٪`;
+            document.getElementById('overall-bar').style.width = `${discoveredCount}%`;
+            document.getElementById('overall-caption').textContent = `${toPersianDigits(discoveredCount)} داستان از ۱۰۰ داستان کشف شده است`;
+
+            // همراه جادویی
+            const totalS = appState.totalStarsEarned;
+            let petEmoji = '🥚', petTitle = 'تخم اژدهای رنگین‌کمان', petDesc = 'با ۵۰ ستاره ترک می‌خوره!', petStage = '۱ از ۴', petPct = Math.min(100, (totalS / 50) * 100);
+            if (totalS >= 300) {
+                petEmoji = '🐉'; petTitle = 'اژدهای بال‌طلایی بزرگ'; petDesc = 'همراه قهرمان افسانه‌ای تو!'; petStage = '۴ از ۴'; petPct = 100;
+            } else if (totalS >= 150) {
+                petEmoji = '🐲'; petTitle = 'اژدهای جوان آتشین'; petDesc = 'با ۳۰۰ ستاره بال درمیاره!'; petStage = '۳ از ۴'; petPct = ((totalS - 150) / 150) * 100;
+            } else if (totalS >= 50) {
+                petEmoji = '🐣'; petTitle = 'بچه اژدهای بامزه'; petDesc = 'با ۱۵۰ ستاره بزرگ‌تر میشه!'; petStage = '۲ از ۴'; petPct = ((totalS - 50) / 100) * 100;
+            }
+            document.getElementById('pet-emoji').textContent = petEmoji;
+            document.getElementById('pet-title').textContent = petTitle;
+            document.getElementById('pet-desc').textContent = petDesc;
+            document.getElementById('pet-stage-tag').textContent = `مرحله ${petStage}`;
+            document.getElementById('pet-bar').style.width = `${Math.max(8, petPct)}%`;
+
+            // سرزمین فعال
+            const activeLand = LANDS_CONFIG.find(l => l.id === nextStage.landId) || LANDS_CONFIG[0];
+            const landDone = STAGES_DB.filter(s => s.landId === activeLand.id && appState.scratchedBoxes.includes(s.id)).length;
+            document.getElementById('dash-land-icon').textContent = activeLand.icon;
+            document.getElementById('dash-land-name').textContent = activeLand.name;
+            document.getElementById('dash-land-sub').textContent = `${toPersianDigits(landDone)} از ۱۰ جعبه باز شده`;
+
+            // هدیه روزانه
+            const today = new Date().toDateString();
+            const giftBtn = document.getElementById('daily-gift-btn');
+            if (appState.lastDailyClaimDate === today) {
+                giftBtn.textContent = 'دریافت شد ✅';
+                giftBtn.disabled = true;
+                document.getElementById('daily-gift-desc').textContent = 'فردا دوباره برای هدیه برگرد!';
+            } else {
+                giftBtn.textContent = 'دریافت ⭐۱۰';
+                giftBtn.disabled = false;
+                document.getElementById('daily-gift-desc').textContent = 'هر روز ۱۰ ستاره هدیه بگیر!';
+            }
+        }
+
+        function interactWithPet() {
+            playStarChime();
+            const petEl = document.getElementById('pet-emoji');
+            const rect = petEl.getBoundingClientRect();
+            spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 8);
+            showToast('همراه جادویی تو از دیدنت خیلی خوشحاله! 💖', petEl.textContent);
+        }
+
+        function claimDailyGift() {
+            const today = new Date().toDateString();
+            if (appState.lastDailyClaimDate === today) return;
+            appState.lastDailyClaimDate = today;
+            addStars(10, 'هدیه روزانه دریافت شد!');
+            renderDashboard();
+        }
+
+        function continueAdventure() {
+            const nextStage = getNextTargetStage();
+            appState.selectedLandId = nextStage.landId;
+            if (!appState.unlockedBoxes.includes(nextStage.id)) {
+                openLandMap(nextStage.landId);
+            } else if (!appState.scratchedBoxes.includes(nextStage.id)) {
+                openScratchBox(nextStage.id);
+            } else {
+                openStoryReader(nextStage.id);
+            }
+        }
+
+        function openActiveLandMap() {
+            const nextStage = getNextTargetStage();
+            openLandMap(nextStage.landId);
+        }
+
+        // =====================================================================
+        // ۶. نقشه ۱۰ سرزمین و مراحل هر سرزمین
+        // =====================================================================
+        function renderLandsList() {
+            const container = document.getElementById('lands-list');
+            container.innerHTML = '';
+
+            LANDS_CONFIG.forEach(land => {
+                const landStages = STAGES_DB.filter(s => s.landId === land.id);
+                const discovered = landStages.filter(s => appState.scratchedBoxes.includes(s.id)).length;
+                const pct = discovered * 10;
+
+                const card = document.createElement('div');
+                card.onclick = () => openLandMap(land.id);
+                card.className = 'app-card p-4 flex items-center gap-3.5 active:scale-98 transition cursor-pointer';
+                card.innerHTML = `
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${land.grad} text-white text-3xl flex items-center justify-center shrink-0 shadow-md">
+                        ${land.icon}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[10px] font-extrabold text-[#8B5CF6] bg-purple-100 px-2 py-0.5 rounded-full">
+                                مراحل ${toPersianDigits(land.range[0])} تا ${toPersianDigits(land.range[1])}
+                            </span>
+                            <span class="text-xs font-black text-slate-600">${toPersianDigits(discovered)}/۱۰</span>
+                        </div>
+                        <h3 class="font-title text-xl text-slate-800 truncate mt-0.5">${land.name}</h3>
+                        <p class="text-[11px] font-bold text-slate-500 truncate">${land.theme}</p>
+                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-2">
+                            <div class="h-full bg-gradient-to-r ${land.grad} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function openLandMap(landId) {
+            appState.selectedLandId = landId;
+            saveState();
+            navigateTo('land-map');
+
+            const land = LANDS_CONFIG.find(l => l.id === landId) || LANDS_CONFIG[0];
+            const landStages = STAGES_DB.filter(s => s.landId === landId);
+            const completedCount = landStages.filter(s => appState.completedBoxes.includes(s.id)).length;
+
+            document.getElementById('land-map-counter').textContent = `${toPersianDigits(completedCount)} از ۱۰ تکمیل شده`;
+
+            const header = document.getElementById('land-map-header');
+            header.className = `rounded-[26px] p-5 text-white shadow-lg relative overflow-hidden bg-gradient-to-br ${land.grad}`;
+            header.innerHTML = `
+                <div class="flex items-center gap-3.5">
+                    <div class="w-14 h-14 rounded-2xl bg-white/25 backdrop-blur-sm text-3xl flex items-center justify-center shrink-0">
+                        ${land.icon}
+                    </div>
+                    <div>
+                        <div class="text-[11px] font-extrabold bg-white/20 inline-block px-2.5 py-0.5 rounded-full mb-1">
+                            سرزمین شماره ${toPersianDigits(land.id)}
+                        </div>
+                        <h2 class="font-title text-2xl">${land.name}</h2>
+                        <p class="text-xs font-bold text-white/90 mt-0.5">${land.theme}</p>
+                    </div>
+                </div>
+            `;
+
+            const pathEl = document.getElementById('mobile-stages-path');
+            pathEl.innerHTML = '';
+
+            landStages.forEach((st, idx) => {
+                const isCompleted = appState.completedBoxes.includes(st.id);
+                const isScratched = appState.scratchedBoxes.includes(st.id);
+                const isUnlocked = appState.unlockedBoxes.includes(st.id);
+                const prevUnlocked = st.id === 1 || appState.scratchedBoxes.includes(st.id - 1);
+
+                let statusBadge = '🔒 قفل';
+                let cardStyle = 'opacity-75 bg-slate-50';
+                let iconBg = 'bg-slate-200 text-slate-500';
+                let mainEmoji = '🔒';
+                let actionLabel = `${toPersianDigits(st.cost)} ⭐`;
+
+                if (isCompleted) {
+                    statusBadge = '✅ کامل‌شده';
+                    cardStyle = 'border-2 border-[#51D6AC]';
+                    iconBg = 'bg-[#51D6AC] text-white';
+                    mainEmoji = st.charEmoji;
+                    actionLabel = 'مطالعه دوباره';
+                } else if (isScratched) {
+                    statusBadge = '📖 کشف‌شده';
+                    cardStyle = 'border-2 border-[#67C5FA]';
+                    iconBg = 'bg-[#67C5FA] text-white';
+                    mainEmoji = st.charEmoji;
+                    actionLabel = 'خواندن قصه';
+                } else if (isUnlocked) {
+                    statusBadge = '🎁 آماده خراش!';
+                    cardStyle = 'border-2 border-[#FFCF48] anim-glow';
+                    iconBg = 'bg-[#FFCF48] text-slate-900';
+                    mainEmoji = '🎁';
+                    actionLabel = 'بخراش! 🪄';
+                } else if (prevUnlocked) {
+                    statusBadge = '🗝️ آماده بازشدن';
+                    cardStyle = 'border-2 border-purple-300';
+                    iconBg = 'bg-purple-100 text-[#8B5CF6]';
+                    mainEmoji = '🗝️';
+                    actionLabel = `باز کن (${toPersianDigits(st.cost)} ⭐)`;
+                }
+
+                // ایجاد حالت مسیر زیگزاگ ظریف در موبایل
+                const indentClass = idx % 2 === 1 ? 'mr-3' : 'ml-3';
+
+                const row = document.createElement('div');
+                row.onclick = () => handleStageTap(st.id);
+                row.className = `app-card p-3.5 flex items-center justify-between gap-3 active:scale-98 transition cursor-pointer ${cardStyle} ${indentClass}`;
+                row.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-12 h-12 rounded-2xl ${iconBg} text-2xl flex items-center justify-center shrink-0 shadow-sm font-black">
+                            ${mainEmoji}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[11px] font-black text-slate-400">#${toPersianDigits(st.id)}</span>
+                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-purple-50 text-[#8B5CF6]">${statusBadge}</span>
+                            </div>
+                            <h4 class="font-title text-base text-slate-800 truncate mt-0.5">
+                                ${isScratched ? st.title : `جعبه جادویی شماره ${toPersianDigits(st.id)}`}
+                            </h4>
+                        </div>
+                    </div>
+                    <span class="text-xs font-extrabold px-3 py-2 rounded-xl bg-[#F8F5FF] text-slate-700 border border-purple-100 shrink-0">
+                        ${actionLabel}
+                    </span>
+                `;
+                pathEl.appendChild(row);
+            });
+        }
+
+        function handleStageTap(stageId) {
+            const st = STAGES_DB.find(s => s.id === stageId);
+            if (!st) return;
+
+            if (appState.scratchedBoxes.includes(stageId)) {
+                openStoryReader(stageId);
+                return;
+            }
+            if (appState.unlockedBoxes.includes(stageId)) {
+                openScratchBox(stageId);
+                return;
+            }
+
+            const prevDone = stageId === 1 || appState.scratchedBoxes.includes(stageId - 1);
+            if (!prevDone) {
+                showInfoModal(
+                    '🔒',
+                    'این جعبه هنوز قفله!',
+                    `ابتدا باید جعبه جادویی شماره ${toPersianDigits(stageId - 1)} را باز کنی تا مسیر این جعبه باز بشه!`,
+                    [{ label: 'متوجه شدم 👍', primary: true, action: closeInfoModal }]
+                );
+                return;
+            }
+
+            if (appState.stars >= st.cost) {
+                showInfoModal(
+                    '🗝️',
+                    `باز کردن جعبه شماره ${toPersianDigits(stageId)}`,
+                    `آیا می‌خواهی با خرج کردن ${toPersianDigits(st.cost)} ستاره جادویی، قفل این جعبه را باز کنی؟`,
+                    [
+                        {
+                            label: `بله، بازش کن! (-${toPersianDigits(st.cost)} ⭐)`,
+                            primary: true,
+                            action: () => {
+                                appState.stars -= st.cost;
+                                appState.unlockedBoxes.push(stageId);
+                                saveState();
+                                updateGlobalHeader();
+                                closeInfoModal();
+                                playStarChime();
+                                openScratchBox(stageId);
+                            }
+                        },
+                        { label: 'فعلاً نه', primary: false, action: closeInfoModal }
+                    ]
+                );
+            } else {
+                const needed = st.cost - appState.stars;
+                showInfoModal(
+                    '⭐',
+                    'ستاره بیشتری نیاز داری!',
+                    `برای باز کردن این جعبه به ${toPersianDigits(st.cost)} ستاره نیاز داری (الان ${toPersianDigits(appState.stars)} ستاره داری و فقط ${toPersianDigits(needed)} ستاره دیگه می‌خوای).`,
+                    [
+                        {
+                            label: 'رفتن به مأموریت‌ها 🎯',
+                            primary: true,
+                            action: () => {
+                                closeInfoModal();
+                                navigateTo('missions');
+                            }
+                        },
+                        { label: 'باشه', primary: false, action: closeInfoModal }
+                    ]
+                );
+            }
+        }
+
+        // =====================================================================
+        // ۷. مکانیک خراشیدن جعبه با لمس انگشت (Touch Scratch-off Canvas)
+        // =====================================================================
+        let activeScratchStageId = null;
+
+        function openScratchBox(stageId) {
+            const st = STAGES_DB.find(s => s.id === stageId);
+            if (!st) return;
+
+            activeScratchStageId = stageId;
+            appState.activeStageId = stageId;
+            saveState();
+
+            navigateTo('scratch-box');
+
+            document.getElementById('scratch-land-tag').textContent = `${st.landIcon} ${st.landName}`;
+            document.getElementById('scratch-box-title').textContent = `جعبه جادویی شماره ${toPersianDigits(st.id)}`;
+            document.getElementById('scratch-art-layer').innerHTML = st.svg;
+            document.getElementById('scratch-story-name').textContent = st.title;
+
+            const alreadyScratched = appState.scratchedBoxes.includes(stageId);
+            const canvas = document.getElementById('scratch-canvas');
+            const donePanel = document.getElementById('scratch-done-panel');
+
+            document.getElementById('open-discovered-story-btn').onclick = () => openStoryReader(stageId);
+
+            if (alreadyScratched) {
+                canvas.classList.add('revealed');
+                donePanel.classList.remove('hidden');
+                document.getElementById('scratch-pct-label').textContent = '۱۰۰٪';
+                document.getElementById('scratch-bar').style.width = '100%';
+                return;
+            }
+
+            canvas.classList.remove('revealed');
+            donePanel.classList.add('hidden');
+            document.getElementById('scratch-pct-label').textContent = '۰٪';
+            document.getElementById('scratch-bar').style.width = '0%';
+
+            // صبر کوتاه برای رندر شدن اندازه واقعی کانتینر در موبایل
+            setTimeout(() => initScratchSurface(st), 60);
+        }
+
+        function initScratchSurface(st) {
+            const container = document.getElementById('scratch-box-container');
+            const oldCanvas = document.getElementById('scratch-canvas');
+            if (!container || !oldCanvas) return;
+
+            // جایگزینی canvas برای پاک کردن لیسنرهای قبلی
+            const canvas = oldCanvas.cloneNode(true);
+            oldCanvas.parentNode.replaceChild(canvas, oldCanvas);
+
+            const rect = container.getBoundingClientRect();
+            const width = Math.max(260, Math.round(rect.width));
+            const height = Math.max(195, Math.round(rect.height));
+
+            canvas.width = width;
+            canvas.height = height;
+
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+            // رسم روکش جادویی رنگارنگ
+            const grad = ctx.createLinearGradient(0, 0, width, height);
+            grad.addColorStop(0, '#8B5CF6');
+            grad.addColorStop(0.5, '#EC4899');
+            grad.addColorStop(1, '#FF9A63');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, width, height);
+
+            // روبان‌های هدیه طلایی
+            ctx.fillStyle = 'rgba(255, 207, 72, 0.9)';
+            ctx.fillRect(width / 2 - 14, 0, 28, height);
+            ctx.fillRect(0, height / 2 - 14, width, 28);
+
+            // نقاط اکلیلی
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+            for (let i = 0; i < 40; i++) {
+                const sx = (i * 53) % width;
+                const sy = (i * 37) % height;
+                ctx.beginPath();
+                ctx.arc(sx, sy, (i % 3) + 2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // کادر سفید نقطه‌چین
+            ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+            ctx.lineWidth = 3;
+            ctx.setLineDash([8, 6]);
+            ctx.strokeRect(12, 12, width - 24, height - 24);
+            ctx.setLineDash([]);
+
+            // متن راهنمای وسط جعبه
+            ctx.fillStyle = 'rgba(30, 27, 75, 0.78)';
+            ctx.beginPath();
+            ctx.roundRect(width / 2 - 115, height / 2 - 44, 230, 88, 20);
+            ctx.fill();
+
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = '32px sans-serif';
+            ctx.fillText('🪄', width / 2, height / 2 - 16);
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 17px Vazirmatn, Tahoma, sans-serif';
+            ctx.fillText('انگشتت رو بکش و باز کن!', width / 2, height / 2 + 20);
+
+            let isTouching = false;
+            let lastPt = null;
+            let stepCount = 0;
+            let isCompleted = false;
+
+            function getPoint(ev) {
+                const b = canvas.getBoundingClientRect();
+                const cx = ev.touches && ev.touches.length ? ev.touches[0].clientX : ev.clientX;
+                const cy = ev.touches && ev.touches.length ? ev.touches[0].clientY : ev.clientY;
+                return {
+                    x: (cx - b.left) * (canvas.width / b.width),
+                    y: (cy - b.top) * (canvas.height / b.height),
+                    clientX: cx,
+                    clientY: cy
+                };
+            }
+
+            function eraseAt(pt) {
+                if (isCompleted) return;
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.lineJoin = 'round';
+                ctx.lineCap = 'round';
+                ctx.lineWidth = 48; // ضخامت ایده‌آل برای انگشت کودک روی موبایل
+
+                ctx.beginPath();
+                if (lastPt) {
+                    ctx.moveTo(lastPt.x, lastPt.y);
+                } else {
+                    ctx.moveTo(pt.x, pt.y);
+                }
+                ctx.lineTo(pt.x, pt.y);
+                ctx.stroke();
+
+                lastPt = pt;
+                playScratchSound();
+
+                stepCount++;
+                if (stepCount % 3 === 0) {
+                    spawnSparkles(pt.clientX, pt.clientY, 2);
+                    triggerHaptic(8);
+                }
+                if (stepCount % 8 === 0) {
+                    measureProgress();
+                }
+            }
+
+            function measureProgress() {
+                if (isCompleted) return;
+                try {
+                    const img = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                    let cleared = 0;
+                    const sampled = img.length / 16;
+                    for (let i = 3; i < img.length; i += 16) {
+                        if (img[i] < 128) cleared++;
+                    }
+                    const pct = Math.min(100, Math.round((cleared / sampled) * 100));
+                    const scaled = Math.min(100, Math.round((pct / 48) * 100));
+
+                    document.getElementById('scratch-pct-label').textContent = `${toPersianDigits(scaled)}٪`;
+                    document.getElementById('scratch-bar').style.width = `${scaled}%`;
+
+                    if (pct >= 48) {
+                        isCompleted = true;
+                        finishScratchReveal(st.id, canvas);
+                    }
+                } catch (e) {}
+            }
+
+            // رویدادهای لمسی موبایل (Touch)
+            canvas.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                isTouching = true;
+                container.classList.add('is-scratching');
+                lastPt = getPoint(e);
+                eraseAt(lastPt);
+            }, { passive: false });
+
+            canvas.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                if (!isTouching) return;
+                eraseAt(getPoint(e));
+            }, { passive: false });
+
+            canvas.addEventListener('touchend', () => {
+                isTouching = false;
+                lastPt = null;
+                container.classList.remove('is-scratching');
+                measureProgress();
+            });
+
+            // رویدادهای ماوس (برای تست در مرورگر دسکتاپ)
+            canvas.addEventListener('mousedown', (e) => {
+                isTouching = true;
+                container.classList.add('is-scratching');
+                lastPt = getPoint(e);
+                eraseAt(lastPt);
+            });
+
+            canvas.addEventListener('mousemove', (e) => {
+                if (!isTouching) return;
+                eraseAt(getPoint(e));
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (isTouching) {
+                    isTouching = false;
+                    lastPt = null;
+                    container.classList.remove('is-scratching');
+                    measureProgress();
+                }
+            });
+        }
+
+        function finishScratchReveal(stageId, canvas) {
+            canvas.classList.add('revealed');
+            document.getElementById('scratch-pct-label').textContent = '۱۰۰٪';
+            document.getElementById('scratch-bar').style.width = '100%';
+            document.getElementById('scratch-done-panel').classList.remove('hidden');
+
+            if (!appState.scratchedBoxes.includes(stageId)) {
+                appState.scratchedBoxes.push(stageId);
+            }
+            if (stageId < 100 && STAGES_DB[stageId].cost === 0 && !appState.unlockedBoxes.includes(stageId + 1)) {
+                appState.unlockedBoxes.push(stageId + 1);
+            }
+            saveState();
+            updateGlobalHeader();
+            playCelebrationFanfare();
+
+            const box = document.getElementById('scratch-box-container');
+            if (box) {
+                const r = box.getBoundingClientRect();
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        spawnSparkles(r.left + Math.random() * r.width, r.top + Math.random() * r.height, 4);
+                    }, i * 90);
+                }
+            }
+            showToast('هورا! جعبه باز شد و قصه پیدا شد! 🎉', '🎁');
+        }
+
+        // =====================================================================
+        // ۸. صفحه داستان‌خوان و تایمر ۶۰ ثانیه‌ای پاداش مطالعه
+        // =====================================================================
+        let activeReaderStage = null;
+        let isSpeaking = false;
+
+        function openStoryReader(stageId) {
+            const st = STAGES_DB.find(s => s.id === stageId);
+            if (!st) return;
+
+            activeReaderStage = st;
+            appState.activeStageId = stageId;
+            saveState();
+
+            navigateTo('story-reader');
+
+            document.getElementById('reader-svg-box').innerHTML = st.svg;
+            document.getElementById('reader-tag').textContent = `${st.landIcon} داستان شماره ${toPersianDigits(st.id)}`;
+            document.getElementById('reader-heading').textContent = st.title;
+            document.getElementById('reader-moral-text').textContent = st.moral;
+
+            renderReaderParagraphs();
+            updateStudyTimerUI();
+            startStudyTimer();
+        }
+
+        function renderReaderParagraphs() {
+            if (!activeReaderStage) return;
+            const body = document.getElementById('reader-body-text');
+            body.style.fontSize = appState.readerFontSize + 'px';
+            body.innerHTML = activeReaderStage.paragraphs
+                .map((p, idx) => `<p id="story-para-${idx}" class="p-3 rounded-2xl bg-purple-50/60 transition-all">${p}</p>`)
+                .join('');
+        }
+
+        function adjustReaderFont(delta) {
+            appState.readerFontSize = Math.max(14, Math.min(22, appState.readerFontSize + delta));
+            saveState();
+            renderReaderParagraphs();
+        }
+
+        function startStudyTimer() {
+            stopStudyTimer();
+            if (!activeReaderStage) return;
+            const id = activeReaderStage.id;
+
+            studyTimerInterval = setInterval(() => {
+                if (document.hidden || currentView !== 'story-reader') return;
+
+                appState.totalStudySeconds = (appState.totalStudySeconds || 0) + 1;
+
+                if (!appState.rewardedStudyStories.includes(id)) {
+                    const prevSec = appState.storyTimers[id] || 0;
+                    const nextSec = Math.min(60, prevSec + 1);
+                    appState.storyTimers[id] = nextSec;
+                    updateStudyTimerUI();
+
+                    if (nextSec >= 60) {
+                        appState.rewardedStudyStories.push(id);
+                        markStageCompletedIfReady(id);
+                        addStars(20, 'پاداش ۱ دقیقه مطالعه قصه!');
+                    }
+                }
+                saveState();
+            }, 1000);
+        }
+
+        function stopStudyTimer() {
+            if (studyTimerInterval) {
+                clearInterval(studyTimerInterval);
+                studyTimerInterval = null;
+            }
+        }
+
+        function updateStudyTimerUI() {
+            if (!activeReaderStage) return;
+            const id = activeReaderStage.id;
+            const rewarded = appState.rewardedStudyStories.includes(id);
+            const sec = rewarded ? 60 : (appState.storyTimers[id] || 0);
+            const pct = Math.round((sec / 60) * 100);
+
+            document.getElementById('study-timer-label').textContent = `${toPersianDigits(sec)} از ۶۰ ثانیه`;
+            document.getElementById('study-timer-fill').style.width = `${pct}%`;
+
+            if (rewarded) {
+                document.getElementById('study-timer-sub').textContent = '🎉 جایزه ۲۰ ستاره‌ای این داستان دریافت شد!';
+            } else {
+                document.getElementById('study-timer-sub').textContent = '۶۰ ثانیه قصه بخون یا گوش بده تا ۲۰ ستاره جایزه بگیری!';
+            }
+        }
+
+        function exitReaderToMap() {
+            stopStudyTimer();
+            stopAudioNarration();
+            openLandMap(activeReaderStage ? activeReaderStage.landId : appState.selectedLandId);
+        }
+
+        function backToStoryReader() {
+            if (activeReaderStage) {
+                openStoryReader(activeReaderStage.id);
+            } else {
+                navigateTo('dashboard');
+            }
+        }
+
+        function toggleAudioNarration() {
+            if (!activeReaderStage) return;
+            if (isSpeaking) {
+                stopAudioNarration();
+                return;
+            }
+
+            if (!('speechSynthesis' in window)) {
+                showToast('با صدای قشنگ خودت یا مامان و بابا قصه را بخوان! 📖', '💛');
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+            const rate = parseFloat(document.getElementById('tts-rate-select').value) || 1;
+            const text = `${activeReaderStage.title}. ${activeReaderStage.paragraphs.join(' ')} پیام قصه: ${activeReaderStage.moral}`;
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'fa-IR';
+            utter.rate = rate;
+            utter.pitch = 1.08;
+
+            utter.onstart = () => {
+                isSpeaking = true;
+                updateTTSUI(true);
+            };
+            utter.onend = () => {
+                isSpeaking = false;
+                updateTTSUI(false);
+            };
+            utter.onerror = () => {
+                isSpeaking = false;
+                updateTTSUI(false);
+                showToast('گوشی شما صدای فارسی آفلاین ندارد؛ قصه را با صدای خودت بخوان! 📖', '💛');
+            };
+
+            window.speechSynthesis.speak(utter);
+        }
+
+        function restartAudioIfPlaying() {
+            if (isSpeaking) {
+                stopAudioNarration();
+                toggleAudioNarration();
+            }
+        }
+
+        function stopAudioNarration() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            isSpeaking = false;
+            updateTTSUI(false);
+        }
+
+        function updateTTSUI(active) {
+            const btn = document.getElementById('tts-play-btn');
+            const icon = document.getElementById('tts-btn-icon');
+            const txt = document.getElementById('tts-btn-text');
+            if (!btn) return;
+            if (active) {
+                btn.classList.remove('bg-[#51D6AC]', 'border-emerald-600');
+                btn.classList.add('bg-rose-500', 'border-rose-700');
+                icon.textContent = '⏹️';
+                txt.textContent = 'توقف صدا';
+            } else {
+                btn.classList.add('bg-[#51D6AC]', 'border-emerald-600');
+                btn.classList.remove('bg-rose-500', 'border-rose-700');
+                icon.textContent = '🎧';
+                txt.textContent = 'گوش دادن به قصه';
+            }
+        }
+
+        function markStageCompletedIfReady(stageId) {
+            if (!appState.completedBoxes.includes(stageId)) {
+                appState.completedBoxes.push(stageId);
+            }
+            const land = LANDS_CONFIG.find(l => stageId >= l.range[0] && stageId <= l.range[1]);
+            if (land) {
+                const allDone = STAGES_DB.filter(s => s.landId === land.id).every(s => appState.completedBoxes.includes(s.id));
+                const landMedalKey = `land_done_${land.id}`;
+                if (allDone && !appState.rewardedGames.includes(landMedalKey)) {
+                    appState.rewardedGames.push(landMedalKey);
+                    addStars(100, `تکمیل کامل ${land.name}!`);
+                }
+            }
+            saveState();
+        }
+
+        // =====================================================================
+        // ۹. آزمون درک مطلب داستان
+        // =====================================================================
+        function startStageQuiz() {
+            if (!activeReaderStage) return;
+            navigateTo('quiz');
+
+            const q = activeReaderStage.quiz;
+            document.getElementById('quiz-q-text').textContent = q.question;
+            const resBox = document.getElementById('quiz-result-msg');
+            resBox.classList.add('hidden');
+
+            const optsEl = document.getElementById('quiz-opts');
+            optsEl.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full btn-3d bg-[#F8F5FF] border-purple-200 text-slate-800 font-extrabold text-sm p-3.5 rounded-2xl text-right cursor-pointer';
+                btn.textContent = `${toPersianDigits(idx + 1)}. ${opt}`;
+                btn.onclick = () => checkQuizAnswer(idx, btn);
+                optsEl.appendChild(btn);
+            });
+        }
+
+        function checkQuizAnswer(selectedIdx, btnEl) {
+            if (!activeReaderStage) return;
+            const q = activeReaderStage.quiz;
+            const resBox = document.getElementById('quiz-result-msg');
+            resBox.classList.remove('hidden');
+
+            if (selectedIdx === q.correctIndex) {
+                btnEl.classList.remove('bg-[#F8F5FF]', 'border-purple-200');
+                btnEl.classList.add('bg-[#51D6AC]', 'border-emerald-600', 'text-white');
+                resBox.className = 'p-3.5 rounded-2xl font-extrabold text-center text-xs bg-emerald-50 text-emerald-800 border-2 border-emerald-200';
+
+                const id = activeReaderStage.id;
+                markStageCompletedIfReady(id);
+
+                if (!appState.rewardedQuizzes.includes(id)) {
+                    appState.rewardedQuizzes.push(id);
+                    saveState();
+                    addStars(10, 'پاسخ درست به معمای قصه!');
+                    resBox.textContent = '🎉 آفرین باهوش! پاسخ کاملاً درست بود و ۱۰ ستاره گرفتی!';
+                } else {
+                    resBox.textContent = '🎉 آفرین! پاسخ درست بود (جایزه این معما را قبلاً گرفتی).';
+                    playStarChime();
+                }
+            } else {
+                btnEl.classList.add('bg-amber-100', 'border-amber-400');
+                resBox.className = 'p-3.5 rounded-2xl font-extrabold text-center text-xs bg-amber-50 text-amber-800 border-2 border-amber-200';
+                resBox.textContent = '💛 اشکالی نداره قهرمان! دوباره فکر کن و یک گزینه دیگه رو امتحان کن.';
+                triggerHaptic(30);
+            }
+        }
+
+        // =====================================================================
+        // ۱۰. مینی‌گیم‌های لمسی (حافظه، ستاره پنهان، پازل، نقاشی انگشتی)
+        // =====================================================================
+        function startStageMiniGame() {
+            if (!activeReaderStage) return;
+            navigateTo('minigame');
+
+            const type = activeReaderStage.gameType;
+            const arena = document.getElementById('mg-arena');
+            arena.innerHTML = '';
+
+            if (type === 'memory') {
+                document.getElementById('mg-badge').textContent = '🃏 بازی حافظه';
+                document.getElementById('mg-title').textContent = 'کارت‌های جفت را پیدا کن!';
+                document.getElementById('mg-desc').textContent = 'روی کارت‌ها بزن تا جفت‌های شبیه هم را پیدا کنی';
+                buildMemoryGame(arena);
+            } else if (type === 'hidden') {
+                document.getElementById('mg-badge').textContent = '🔍 اشیای پنهان';
+                document.getElementById('mg-title').textContent = '۵ ستاره پنهان را پیدا کن!';
+                document.getElementById('mg-desc').textContent = 'روی ستاره‌های مخفی شده بزن تا درخشان شوند';
+                buildHiddenStarsGame(arena);
+            } else if (type === 'puzzle') {
+                document.getElementById('mg-badge').textContent = '🔢 پازل ترتیب';
+                document.getElementById('mg-title').textContent = 'اعداد ۱ تا ۶ را مرتب کن!';
+                document.getElementById('mg-desc').textContent = 'اعداد را به ترتیب از ۱ تا ۶ لمس کن';
+                buildNumberOrderGame(arena);
+            } else {
+                document.getElementById('mg-badge').textContent = '🎨 نقاشی خلاقیت';
+                document.getElementById('mg-title').textContent = 'بوم نقاشی جادویی';
+                document.getElementById('mg-desc').textContent = `با انگشتت یک نقاشی قشنگ برای ${activeReaderStage.charName} بکش!`;
+                buildFingerPaintGame(arena);
+            }
+        }
+
+        function rewardMiniGame(rewardAmount = 15, label = 'پاداش بازی فکری!') {
+            if (!activeReaderStage) return;
+            const id = activeReaderStage.id;
+            markStageCompletedIfReady(id);
+
+            if (!appState.rewardedGames.includes(id)) {
+                appState.rewardedGames.push(id);
+                saveState();
+                addStars(rewardAmount, label);
+            } else {
+                playCelebrationFanfare();
+                showToast('آفرین! بازی رو دوباره با موفقیت تموم کردی 🎉', '🏆');
+            }
+        }
+
+        function buildMemoryGame(arena) {
+            const land = LANDS_CONFIG.find(l => l.id === activeReaderStage.landId) || LANDS_CONFIG[0];
+            const pool = [activeReaderStage.charEmoji, land.icon, '⭐', '🌈'];
+            const cards = [...pool, ...pool].sort(() => Math.random() - 0.5);
+            let flipped = [];
+            let matchedCount = 0;
+
+            const grid = document.createElement('div');
+            grid.className = 'grid grid-cols-4 gap-2.5 w-full';
+
+            cards.forEach((sym) => {
+                const card = document.createElement('button');
+                card.className = 'aspect-square rounded-2xl bg-gradient-to-br from-[#8B5CF6] to-[#EC4899] text-white text-2xl font-black flex items-center justify-center shadow-md active:scale-95 transition cursor-pointer';
+                card.textContent = '❓';
+                card.dataset.sym = sym;
+                card.dataset.done = '0';
+
+                card.onclick = () => {
+                    if (card.dataset.done === '1' || flipped.includes(card) || flipped.length >= 2) return;
+                    card.textContent = sym;
+                    card.classList.remove('from-[#8B5CF6]', 'to-[#EC4899]', 'text-white');
+                    card.classList.add('bg-white', 'border-2', 'border-[#FFCF48]');
+                    flipped.push(card);
+                    triggerHaptic(12);
+
+                    if (flipped.length === 2) {
+                        const [c1, c2] = flipped;
+                        if (c1.dataset.sym === c2.dataset.sym) {
+                            c1.dataset.done = '1';
+                            c2.dataset.done = '1';
+                            flipped = [];
+                            matchedCount++;
+                            playStarChime();
+                            if (matchedCount === 4) {
+                                setTimeout(() => rewardMiniGame(15, 'برنده بازی حافظه شدی!'), 300);
+                            }
+                        } else {
+                            setTimeout(() => {
+                                [c1, c2].forEach(c => {
+                                    c.textContent = '❓';
+                                    c.classList.add('from-[#8B5CF6]', 'to-[#EC4899]', 'text-white');
+                                    c.classList.remove('bg-white', 'border-2', 'border-[#FFCF48]');
+                                });
+                                flipped = [];
+                            }, 650);
+                        }
+                    }
+                };
+                grid.appendChild(card);
+            });
+
+            arena.appendChild(grid);
+        }
+
+        function buildHiddenStarsGame(arena) {
+            const box = document.createElement('div');
+            box.className = 'relative w-full h-60 rounded-2xl bg-gradient-to-b from-indigo-900 via-purple-900 to-slate-900 overflow-hidden';
+
+            const status = document.createElement('div');
+            status.className = 'text-xs font-extrabold text-[#8B5CF6] mb-2';
+            status.textContent = 'ستاره‌های پیدا شده: ۰ از ۵';
+
+            let found = 0;
+            const positions = [
+                { top: '18%', left: '15%' },
+                { top: '65%', left: '22%' },
+                { top: '30%', left: '52%' },
+                { top: '72%', left: '68%' },
+                { top: '20%', left: '80%' }
+            ];
+
+            // تزئینات پس‌زمینه برای مخفی شدن ستاره‌ها
+            ['☁️', '🌙', '🌲', '🏔️', '🍄', '🦉'].forEach((dec, idx) => {
+                const d = document.createElement('div');
+                d.className = 'absolute text-3xl opacity-35 pointer-events-none';
+                d.style.top = ((idx * 17 + 10) % 75) + '%';
+                d.style.left = ((idx * 23 + 8) % 80) + '%';
+                d.textContent = dec;
+                box.appendChild(d);
+            });
+
+            positions.forEach(pos => {
+                const starBtn = document.createElement('button');
+                starBtn.className = 'absolute w-12 h-12 rounded-full flex items-center justify-center text-2xl opacity-35 hover:opacity-80 active:scale-125 transition cursor-pointer';
+                starBtn.style.top = pos.top;
+                starBtn.style.left = pos.left;
+                starBtn.textContent = '⭐';
+
+                starBtn.onclick = (e) => {
+                    if (starBtn.dataset.found === '1') return;
+                    starBtn.dataset.found = '1';
+                    starBtn.classList.remove('opacity-35');
+                    starBtn.classList.add('opacity-100', 'scale-125', 'bg-amber-400/30');
+                    found++;
+                    status.textContent = `ستاره‌های پیدا شده: ${toPersianDigits(found)} از ۵`;
+                    spawnSparkles(e.clientX || 180, e.clientY || 300, 5);
+                    playStarChime();
+
+                    if (found === 5) {
+                        rewardMiniGame(15, 'همه ستاره‌های پنهان را پیدا کردی!');
+                    }
+                };
+                box.appendChild(starBtn);
+            });
+
+            arena.appendChild(status);
+            arena.appendChild(box);
+        }
+
+        function buildNumberOrderGame(arena) {
+            const nums = [1, 2, 3, 4, 5, 6].sort(() => Math.random() - 0.5);
+            let nextExpected = 1;
+
+            const hint = document.createElement('div');
+            hint.className = 'text-xs font-extrabold text-[#8B5CF6] mb-3';
+            hint.textContent = 'عدد بعدی که باید بزنی: ۱';
+
+            const grid = document.createElement('div');
+            grid.className = 'grid grid-cols-3 gap-3 w-full';
+
+            nums.forEach(n => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-3d bg-white border-purple-200 text-slate-800 font-title text-2xl py-4 rounded-2xl cursor-pointer';
+                btn.textContent = toPersianDigits(n);
+
+                btn.onclick = () => {
+                    if (n === nextExpected) {
+                        btn.disabled = true;
+                        btn.classList.remove('bg-white', 'border-purple-200');
+                        btn.classList.add('bg-[#51D6AC]', 'border-emerald-600', 'text-white');
+                        nextExpected++;
+                        playStarChime();
+                        if (nextExpected <= 6) {
+                            hint.textContent = `عدد بعدی که باید بزنی: ${toPersianDigits(nextExpected)}`;
+                        } else {
+                            hint.textContent = '🎉 آفرین! همه اعداد مرتب شدند!';
+                            rewardMiniGame(15, 'پازل اعداد حل شد!');
+                        }
+                    } else {
+                        triggerHaptic(30);
+                        showToast(`اول عدد ${toPersianDigits(nextExpected)} رو پیدا کن!`, '🔢');
+                    }
+                };
+                grid.appendChild(btn);
+            });
+
+            arena.appendChild(hint);
+            arena.appendChild(grid);
+        }
+
+        function buildFingerPaintGame(arena) {
+            const colors = ['#EF4444', '#F59E0B', '#10B981', '#3B82F6', '#8B5CF6', '#EC4899'];
+            let activeColor = colors[0];
+            let strokes = 0;
+
+            const palette = document.createElement('div');
+            palette.className = 'flex items-center justify-center gap-2 mb-3';
+
+            colors.forEach((c, idx) => {
+                const dot = document.createElement('button');
+                dot.className = `w-9 h-9 rounded-full border-4 transition cursor-pointer ${idx === 0 ? 'border-slate-800 scale-110' : 'border-white'}`;
+                dot.style.backgroundColor = c;
+                dot.onclick = () => {
+                    activeColor = c;
+                    palette.querySelectorAll('button').forEach(b => b.classList.replace('border-slate-800', 'border-white'));
+                    dot.classList.replace('border-white', 'border-slate-800');
+                };
+                palette.appendChild(dot);
+            });
+
+            const canvas = document.createElement('canvas');
+            canvas.id = 'paint-canvas';
+            canvas.className = 'w-full h-52 bg-white rounded-2xl border-2 border-purple-200 shadow-inner block';
+
+            const doneBtn = document.createElement('button');
+            doneBtn.className = 'w-full mt-3 btn-3d bg-[#51D6AC] border-emerald-600 text-white font-title text-lg rounded-2xl cursor-pointer';
+            doneBtn.textContent = 'ثبت نقاشی و دریافت جایزه (+۲۰ ⭐)';
+            doneBtn.onclick = () => {
+                if (strokes < 5) {
+                    showToast('اول با انگشتت روی بوم سفید نقاشی بکش! 🎨', '🖌️');
+                    return;
+                }
+                rewardMiniGame(20, 'پاداش نقاشی و خلاقیت!');
+            };
+
+            arena.appendChild(palette);
+            arena.appendChild(canvas);
+            arena.appendChild(doneBtn);
+
+            setTimeout(() => {
+                const r = canvas.getBoundingClientRect();
+                canvas.width = Math.max(260, Math.round(r.width));
+                canvas.height = Math.max(180, Math.round(r.height));
+                const ctx = canvas.getContext('2d');
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.lineWidth = 8;
+
+                let painting = false;
+                let last = null;
+
+                function getPt(e) {
+                    const b = canvas.getBoundingClientRect();
+                    const cx = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+                    const cy = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY;
+                    return {
+                        x: (cx - b.left) * (canvas.width / b.width),
+                        y: (cy - b.top) * (canvas.height / b.height)
+                    };
+                }
+
+                function draw(pt) {
+                    ctx.strokeStyle = activeColor;
+                    ctx.beginPath();
+                    if (last) ctx.moveTo(last.x, last.y);
+                    else ctx.moveTo(pt.x, pt.y);
+                    ctx.lineTo(pt.x, pt.y);
+                    ctx.stroke();
+                    last = pt;
+                    strokes++;
+                }
+
+                canvas.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    painting = true;
+                    last = getPt(e);
+                    draw(last);
+                }, { passive: false });
+
+                canvas.addEventListener('touchmove', (e) => {
+                    e.preventDefault();
+                    if (!painting) return;
+                    draw(getPt(e));
+                }, { passive: false });
+
+                canvas.addEventListener('touchend', () => {
+                    painting = false;
+                    last = null;
+                });
+
+                canvas.addEventListener('mousedown', (e) => {
+                    painting = true;
+                    last = getPt(e);
+                    draw(last);
+                });
+                canvas.addEventListener('mousemove', (e) => {
+                    if (painting) draw(getPt(e));
+                });
+                window.addEventListener('mouseup', () => {
+                    painting = false;
+                    last = null;
+                });
+            }, 50);
+        }
+
+        // =====================================================================
+        // ۱۱. مأموریت‌ها، تالار افتخارات، کتابخانه و تنظیمات
+        // =====================================================================
+        function renderMissionsView() {
+            const nextSt = getNextTargetStage();
+            const cost = nextSt.cost || 30;
+            const pct = Math.min(100, Math.round((appState.stars / cost) * 100));
+
+            document.getElementById('mission-target-title').textContent = `جعبه بعدی: شماره ${toPersianDigits(nextSt.id)}`;
+            document.getElementById('mission-target-sub').textContent = `موجودی: ${toPersianDigits(appState.stars)} از ${toPersianDigits(cost)} ستاره`;
+            document.getElementById('mission-target-bar').style.width = `${pct}%`;
+
+            const missions = [
+                { icon: '🌟', title: 'هدیه ورود امروزت رو بگیر', reward: '+۱۰ ⭐', done: appState.lastDailyClaimDate === new Date().toDateString(), action: claimDailyGift },
+                { icon: '📖', title: 'یک دقیقه قصه بخون یا گوش بده', reward: '+۲۰ ⭐', done: appState.rewardedStudyStories.length > 0, action: continueAdventure },
+                { icon: '🧩', title: 'به معمای یک قصه جواب درست بده', reward: '+۱۰ ⭐', done: appState.rewardedQuizzes.length > 0, action: continueAdventure },
+                { icon: '🎮', title: 'یک بازی فکری یا نقاشی انجام بده', reward: '+۱۵ ⭐', done: appState.rewardedGames.length > 0, action: continueAdventure }
+            ];
+
+            const container = document.getElementById('missions-container');
+            container.innerHTML = '';
+
+            missions.forEach(m => {
+                const card = document.createElement('div');
+                card.onclick = m.action;
+                card.className = 'app-card p-3.5 flex items-center justify-between gap-3 active:scale-98 transition cursor-pointer';
+                card.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-11 h-11 rounded-2xl bg-purple-50 text-2xl flex items-center justify-center shrink-0">${m.icon}</div>
+                        <div class="min-w-0">
+                            <div class="font-extrabold text-slate-800 text-xs truncate">${m.title}</div>
+                            <div class="text-[11px] font-black text-amber-600 mt-0.5">${m.reward}</div>
+                        </div>
+                    </div>
+                    <span class="text-xs font-extrabold px-3 py-1.5 rounded-xl shrink-0 ${m.done ? 'bg-emerald-100 text-emerald-700' : 'bg-purple-100 text-[#8B5CF6]'}">
+                        ${m.done ? 'انجام شد ✅' : 'انجام بده'}
+                    </span>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function computeEarnedMedals() {
+            const d = appState.scratchedBoxes.length;
+            const s = appState.rewardedStudyStories.length;
+            const q = appState.rewardedQuizzes.length;
+            const g = appState.rewardedGames.length;
+            const stars = appState.totalStarsEarned;
+
+            return [
+                { icon: '🥇', title: 'اولین کشف', desc: 'باز کردن اولین جعبه', earned: d >= 1 },
+                { icon: '📚', title: 'قصه‌خوان', desc: 'مطالعه ۵ قصه', earned: s >= 5 },
+                { icon: '🦉', title: 'باهوش کوچولو', desc: 'حل ۵ معمای قصه', earned: q >= 5 },
+                { icon: '🎨', title: 'هنرمند خلاق', desc: 'انجام ۵ بازی فکری', earned: g >= 5 },
+                { icon: '🌟', title: 'شکارچی ستاره', desc: 'کسب ۳۰۰ ستاره', earned: stars >= 300 },
+                { icon: '🌳', title: 'قهرمان جنگل', desc: 'کشف ۱۰ جعبه اول', earned: d >= 10 },
+                { icon: '🚀', title: 'کاوشگر کهکشان', desc: 'کشف ۴۰ جعبه', earned: d >= 40 },
+                { icon: '👑', title: 'قهرمان افسانه‌ای', desc: 'تکمیل ۱۰۰ مرحله', earned: d >= 100 }
+            ];
+        }
+
+        function renderTrophiesView() {
+            const medals = computeEarnedMedals();
+            const earnedCount = medals.filter(m => m.earned).length;
+            document.getElementById('trophies-summary').textContent = `${toPersianDigits(earnedCount)} از ${toPersianDigits(medals.length)}`;
+
+            const list = document.getElementById('trophies-list');
+            list.innerHTML = '';
+
+            medals.forEach(m => {
+                const card = document.createElement('div');
+                card.className = `app-card p-4 text-center space-y-1.5 ${m.earned ? 'border-2 border-[#FFCF48]' : 'opacity-60 grayscale'}`;
+                card.innerHTML = `
+                    <div class="w-14 h-14 mx-auto rounded-2xl ${m.earned ? 'bg-amber-100' : 'bg-slate-100'} text-3xl flex items-center justify-center">
+                        ${m.earned ? m.icon : '🔒'}
+                    </div>
+                    <h4 class="font-title text-lg text-slate-800">${m.title}</h4>
+                    <p class="text-[11px] font-bold text-slate-500">${m.desc}</p>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function renderLibraryView() {
+            const list = document.getElementById('library-list');
+            list.innerHTML = '';
+
+            if (appState.scratchedBoxes.length === 0) {
+                list.innerHTML = `
+                    <div class="col-span-2 app-card p-6 text-center space-y-3">
+                        <div class="text-4xl">📖</div>
+                        <p class="font-bold text-slate-600 text-xs">هنوز هیچ جعبه‌ای را باز نکردی! برو و اولین جعبه را بخراش.</p>
+                        <button onclick="continueAdventure()" class="btn-3d bg-[#8B5CF6] border-purple-800 text-white font-extrabold text-xs px-5 rounded-2xl cursor-pointer">
+                            شروع ماجراجویی 🚀
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            appState.scratchedBoxes.sort((a, b) => a - b).forEach(id => {
+                const st = STAGES_DB.find(s => s.id === id);
+                if (!st) return;
+                const card = document.createElement('div');
+                card.onclick = () => openStoryReader(st.id);
+                card.className = 'app-card p-3 space-y-2 active:scale-95 transition cursor-pointer';
+                card.innerHTML = `
+                    <div class="w-full aspect-[16/10] rounded-xl overflow-hidden border border-purple-100">${st.svg}</div>
+                    <div class="text-[10px] font-extrabold text-[#8B5CF6]">قصه #${toPersianDigits(st.id)}</div>
+                    <h4 class="font-title text-base text-slate-800 truncate">${st.title}</h4>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function renderProfileView() {
+            document.getElementById('edit-name-input').value = appState.name;
+            renderAvatarContent(document.getElementById('profile-live-avatar'), appState.avatar, appState.customPhoto);
+            const grid = document.getElementById('edit-avatars-grid');
+            grid.innerHTML = '';
+
+            AVATARS.forEach(av => {
+                const btn = document.createElement('button');
+                const selected = !appState.customPhoto && appState.avatar === av;
+                btn.className = `h-14 rounded-2xl text-3xl flex items-center justify-center border-2 transition cursor-pointer ${selected ? 'bg-amber-100 border-[#FFCF48] scale-105' : 'bg-[#F8F5FF] border-purple-100'}`;
+                btn.textContent = av;
+                btn.onclick = () => {
+                    appState.avatar = av;
+                    appState.customPhoto = '';
+                    renderProfileView();
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function saveProfile() {
+            const val = document.getElementById('edit-name-input').value.trim();
+            if (val) appState.name = val;
+            appState.onboardingCompleted = true;
+            saveState();
+            updateGlobalHeader();
+            playStarChime();
+            showToast('پروفایل تو ذخیره شد قهرمان! ✅', appState.customPhoto ? '📷' : appState.avatar);
+            navigateTo('dashboard');
+        }
+
+        // =====================================================================
+        // مدیریت صفحه ورود و ساخت پروفایل کودک (Onboarding)
+        // =====================================================================
+        let draftOnboardName = '';
+        let draftOnboardAvatar = '🦊';
+        let draftOnboardPhoto = '';
+
+        function openOnboardingScreen() {
+            draftOnboardName = appState.onboardingCompleted ? appState.name : '';
+            draftOnboardAvatar = appState.avatar || '🦊';
+            draftOnboardPhoto = appState.customPhoto || '';
+
+            const input = document.getElementById('onboard-name-input');
+            if (input) input.value = draftOnboardName;
+
+            renderOnboardingAvatars();
+            syncOnboardingPreview();
+
+            const screen = document.getElementById('onboarding-screen');
+            if (screen) {
+                screen.classList.remove('hidden');
+                screen.scrollTop = 0;
+            }
+        }
+
+        function renderOnboardingAvatars() {
+            const grid = document.getElementById('onboard-avatars-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            AVATARS.forEach(av => {
+                const btn = document.createElement('button');
+                const isSelected = !draftOnboardPhoto && draftOnboardAvatar === av;
+                btn.type = 'button';
+                btn.className = `h-14 rounded-2xl text-3xl flex items-center justify-center border-2 transition cursor-pointer ${isSelected ? 'bg-amber-100 border-[#FFCF48] scale-105 shadow-sm' : 'bg-[#F8F5FF] border-purple-100'}`;
+                btn.textContent = av;
+                btn.onclick = () => {
+                    draftOnboardAvatar = av;
+                    draftOnboardPhoto = '';
+                    playStarChime();
+                    renderOnboardingAvatars();
+                    syncOnboardingPreview();
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function syncOnboardingPreview() {
+            const input = document.getElementById('onboard-name-input');
+            const rawName = input ? input.value.trim() : '';
+            const helper = document.getElementById('onboard-name-helper');
+
+            if (rawName) {
+                if (helper) helper.textContent = `عالیه! با اسم «${rawName}» وارد سرزمین جادویی می‌شی ✨`;
+            } else if (helper) {
+                helper.textContent = 'اگر خالی بذاری، با اسم «قهرمان کوچولو» وارد می‌شی.';
+            }
+
+            const displayName = rawName || 'قهرمان کوچولو';
+            document.getElementById('onboard-live-name').textContent = displayName;
+            renderAvatarContent(document.getElementById('onboard-live-avatar'), draftOnboardAvatar, draftOnboardPhoto);
+        }
+
+        function handlePhotoUpload(event, targetMode) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+
+            if (!file.type || !file.type.startsWith('image/')) {
+                showToast('لطفاً یک فایل عکس معتبر انتخاب کن 📷', '⚠️');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target && e.target.result ? String(e.target.result) : '';
+                if (!dataUrl) return;
+
+                if (targetMode === 'onboarding') {
+                    draftOnboardPhoto = dataUrl;
+                    playStarChime();
+                    renderOnboardingAvatars();
+                    syncOnboardingPreview();
+                    showToast('عکس قشنگت انتخاب شد! ✨', '📷');
+                } else {
+                    appState.customPhoto = dataUrl;
+                    saveState();
+                    updateGlobalHeader();
+                    renderProfileView();
+                    playStarChime();
+                    showToast('عکس پروفایل تغییر کرد! ✨', '📷');
+                }
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function completeOnboarding() {
+            const input = document.getElementById('onboard-name-input');
+            const chosenName = (input ? input.value.trim() : '') || 'قهرمان کوچولو';
+
+            appState.name = chosenName;
+            appState.avatar = draftOnboardAvatar || '🦊';
+            appState.customPhoto = draftOnboardPhoto || '';
+            appState.onboardingCompleted = true;
+
+            saveState();
+            updateGlobalHeader();
+            playCelebrationFanfare();
+
+            const screen = document.getElementById('onboarding-screen');
+            if (screen) screen.classList.add('hidden');
+
+            navigateTo('dashboard');
+            showToast(`خوش اومدی ${appState.name}! ماجراجویی شروع شد 🎉`, appState.customPhoto ? '📷' : appState.avatar);
+        }
+
+        function reopenOnboarding() {
+            openOnboardingScreen();
+        }
+
+        let parentExpectedAnswer = 11;
+
+        function renderSettingsView() {
+            const sBtn = document.getElementById('btn-toggle-sound');
+            sBtn.textContent = appState.settings.sound ? 'روشن 🔊' : 'خاموش 🔇';
+            sBtn.className = `min-h-[42px] px-4 rounded-xl font-extrabold text-xs cursor-pointer ${appState.settings.sound ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'}`;
+
+            const aBtn = document.getElementById('btn-toggle-anim');
+            aBtn.textContent = appState.settings.animations ? 'روشن ✨' : 'خاموش ⏸️';
+            aBtn.className = `min-h-[42px] px-4 rounded-xl font-extrabold text-xs cursor-pointer ${appState.settings.animations ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'}`;
+
+            const n1 = Math.floor(Math.random() * 7) + 3;
+            const n2 = Math.floor(Math.random() * 7) + 2;
+            parentExpectedAnswer = n1 + n2;
+            document.getElementById('parent-math-q').textContent = `${toPersianDigits(n1)} + ${toPersianDigits(n2)} = ؟`;
+            document.getElementById('parent-math-in').value = '';
+            document.getElementById('parent-gate').classList.remove('hidden');
+            document.getElementById('parent-stats-panel').classList.add('hidden');
+        }
+
+        function flipSetting(key) {
+            appState.settings[key] = !appState.settings[key];
+            if (key === 'animations') {
+                document.body.classList.toggle('reduce-motion', !appState.settings.animations);
+            }
+            saveState();
+            renderSettingsView();
+        }
+
+        function checkParentGate() {
+            const val = parseInt(document.getElementById('parent-math-in').value, 10);
+            if (val === parentExpectedAnswer) {
+                document.getElementById('parent-gate').classList.add('hidden');
+                document.getElementById('parent-stats-panel').classList.remove('hidden');
+                const mins = Math.max(1, Math.round((appState.totalStudySeconds || 0) / 60));
+                document.getElementById('p-stat-time').textContent = `${toPersianDigits(mins)} دقیقه`;
+                document.getElementById('p-stat-stories').textContent = `${toPersianDigits(appState.scratchedBoxes.length)} از ۱۰۰`;
+                document.getElementById('p-stat-quiz').textContent = toPersianDigits(appState.rewardedQuizzes.length);
+            } else {
+                showToast('پاسخ معادله صحیح نیست', '🔒');
+            }
+        }
+
+        function handleResetAll() {
+            showInfoModal(
+                '⚠️',
+                'بازنشانی کامل اطلاعات',
+                'آیا مطمئن هستید که می‌خواهید تمام ستاره‌ها، داستان‌های باز شده و مدال‌ها را پاک کنید و از ابتدا شروع کنید؟',
+                [
+                    {
+                        label: 'بله، از ابتدا شروع شود',
+                        primary: true,
+                        action: () => {
+                            localStorage.removeItem(STORAGE_KEY);
+                            appState = JSON.parse(JSON.stringify(defaultState));
+                            saveState();
+                            closeInfoModal();
+                            navigateTo('dashboard');
+                            showToast('بازی به حالت اولیه بازگشت', '🔄');
+                        }
+                    },
+                    { label: 'انصراف', primary: false, action: closeInfoModal }
+                ]
+            );
+        }
+
+        // =====================================================================
+        // ۱۲. مودال پیام‌ها و اعلان شناور (Toast)
+        // =====================================================================
+        function showInfoModal(icon, title, body, actions) {
+            document.getElementById('info-modal-icon').textContent = icon;
+            document.getElementById('info-modal-title').textContent = title;
+            document.getElementById('info-modal-body').textContent = body;
+
+            const actBox = document.getElementById('info-modal-actions');
+            actBox.innerHTML = '';
+
+            actions.forEach(a => {
+                const btn = document.createElement('button');
+                btn.className = a.primary
+                    ? 'w-full btn-3d bg-gradient-to-r from-[#8B5CF6] to-[#EC4899] border-purple-800 text-white font-extrabold text-xs rounded-2xl cursor-pointer'
+                    : 'w-full min-h-[44px] bg-slate-100 text-slate-700 font-extrabold text-xs rounded-2xl cursor-pointer';
+                btn.textContent = a.label;
+                btn.onclick = a.action;
+                actBox.appendChild(btn);
+            });
+
+            const modal = document.getElementById('info-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeInfoModal() {
+            const modal = document.getElementById('info-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        let toastTimer = null;
+        function showToast(msg, icon = '✨') {
+            const pill = document.getElementById('toast-pill');
+            document.getElementById('toast-text').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+            pill.classList.remove('opacity-0');
+            pill.classList.add('opacity-100');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                pill.classList.remove('opacity-100');
+                pill.classList.add('opacity-0');
+            }, 3000);
+        }
+
+        // راه‌اندازی اولیه
+        window.addEventListener('DOMContentLoaded', () => {
+            if (!appState.settings.animations) {
+                document.body.classList.add('reduce-motion');
+            }
+            updateGlobalHeader();
+            navigateTo('dashboard');
+            if (!appState.onboardingCompleted) {
+                openOnboardingScreen();
+            }
+        });
+    </script>
+</body>
+</html>
